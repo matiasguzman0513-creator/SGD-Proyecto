@@ -81,19 +81,42 @@ function getSavedAvailability() {
 
 function getOfficials() {
   const savedData = getSavedAvailability();
+  const officials = [];
 
-  return Object.entries(savedData).map(([key, data]) => {
-    const parts = key.split("|");
+  function visitUnits(nodes, currentDirection = "", currentUnit = "") {
+    for (const node of nodes) {
+      const direction =
+        node.type === "Dirección" ? node.name : currentDirection;
 
-    return {
-      name: parts[0] || "Sin nombre",
-      direction: parts[1] || "Sin dirección",
-      department: parts[2] || "Sin departamento",
-      availability: data.availability || "Sin estado registrado",
-      estimatedEnd: data.estimatedEnd || "—",
-      updatedAt: data.updatedAt || "—",
-    };
-  });
+      const unit = ["Departamento", "Subdirección", "Unidad"].includes(
+        node.type,
+      )
+        ? node.name
+        : currentUnit;
+
+      for (const person of node.responsables || []) {
+        const assignedDirection = direction || "Sin dirección asignada";
+        const department = unit || node.name;
+        const key = `${person.name}|${assignedDirection}|${department}`;
+        const saved = savedData[key];
+
+        officials.push({
+          name: person.name,
+          position: node.type,
+          direction: assignedDirection,
+          department,
+          availability: saved?.availability || "Sin estado registrado",
+          estimatedEnd: saved?.estimatedEnd || "—",
+          updatedAt: saved?.updatedAt || "—",
+        });
+      }
+
+      visitUnits(node.children || [], direction, unit);
+    }
+  }
+
+  visitUnits(municipalOrganization);
+  return officials;
 }
 /* =========================================
    5. ORGANIGRAMA MUNICIPAL
@@ -262,48 +285,50 @@ function renderAvailabilityTable() {
   const resultCount = document.getElementById("availabilityResultCount");
   const searchInput = document.getElementById("availabilitySearch");
 
-  if (!tableBody) return;
-
-  const search = searchInput.value.trim().toLowerCase();
-
-  const officials = getOfficials().filter((person) => {
-    const searchableText = [person.name, person.direction, person.department]
-      .join(" ")
+  const normalize = (text) =>
+    text
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase();
 
-    return searchableText.includes(search);
+  const search = normalize(searchInput.value.trim());
+  const officials = getOfficials().filter((person) => {
+    const searchableText = [
+      person.name,
+      person.position,
+      person.direction,
+      person.department,
+    ].join(" ");
+
+    return normalize(searchableText).includes(search);
   });
 
-  resultCount.textContent = `${officials.length} funcionario${officials.length !== 1 ? "s" : ""}`;
+  resultCount.textContent = `${officials.length} funcionario${officials.length === 1 ? "" : "s"}`;
+
+  tableBody.replaceChildren();
 
   if (officials.length === 0) {
-    tableBody.innerHTML = `
-      <tr>
-        <td colspan="5">
-          No se encontraron funcionarios con registros de disponibilidad.
-        </td>
-      </tr>
-    `;
+    const cell = tableBody.insertRow().insertCell();
+    cell.colSpan = 6;
+    cell.textContent = "No se encontraron funcionarios.";
     return;
   }
 
-  tableBody.innerHTML = officials
-    .map(
-      (person) => `
-    <tr>
-      <td>${escapeHTML(person.name)}</td>
-      <td>${escapeHTML(person.department)}</td>
-      <td>${escapeHTML(person.direction)}</td>
-      <td>
-        <span class="status-badge ${getStatusClass(person.availability)}">
-          ${escapeHTML(person.availability)}
-        </span>
-      </td>
-      <td>${escapeHTML(person.updatedAt)}</td>
-    </tr>
-  `,
-    )
-    .join("");
+  for (const person of officials) {
+    const row = tableBody.insertRow();
+    row.insertCell().textContent = person.name;
+    row.insertCell().textContent = person.position;
+    row.insertCell().textContent = person.department;
+
+    const badge = document.createElement("span");
+    badge.className = `status-badge ${getStatusClass(person.availability)}`;
+    badge.textContent = person.availability;
+    row.insertCell().appendChild(badge);
+
+    row.insertCell().textContent = person.updatedAt;
+    row.insertCell().textContent =
+      person.availability === "En reunión" ? person.estimatedEnd : "—";
+  }
 }
 
 /* =========================================
@@ -418,3 +443,10 @@ document.getElementById("logoutButton").addEventListener("click", function () {
 
 renderAvailabilityTable();
 renderDirectory();
+window.addEventListener("storage", (event) => {
+  if (event.storageArea !== localStorage) return;
+  if (event.key !== availabilityStorageKey && event.key !== null) return;
+
+  renderAvailabilityTable();
+  renderDirectory();
+});
