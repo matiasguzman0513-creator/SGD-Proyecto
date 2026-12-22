@@ -1395,3 +1395,74 @@ summary.org-node-heading:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.availability-edit-button,
+#availabilityEditor .editor-actions button {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #125c9d;
+  border-radius: 0.4rem;
+  color: #125c9d;
+  background: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.availability-validation {
+  display: block;
+  margin-top: 0.3rem;
+  color: #526174;
+}
+
+#availabilityEditor {
+  width: min(30rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  margin: auto;
+  padding: 1.5rem;
+  overflow: auto;
+  border: 1px solid #c9d6df;
+  border-radius: 0.8rem;
+  color: #0b2e4c;
+  background: #fffdf9;
+}
+
+#availabilityEditor::backdrop {
+  background: rgb(11 46 76 / 55%);
+}
+
+#availabilityEditor form,
+#availabilityEditor .editor-field {
+  display: grid;
+  gap: 0.65rem;
+}
+
+#availabilityEditor .editor-field[hidden] {
+  display: none;
+}
+
+#availabilityEditor .editor-person,
+#availabilityEditor label {
+  font-weight: 600;
+}
+
+#availabilityEditor select,
+#availabilityEditor input {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #aebfcb;
+  border-radius: 0.4rem;
+  font: inherit;
+}
+
+#availabilityEditor .editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+#availabilityEditor .editor-actions button[type="submit"] {
+  color: #fff;
+  background: #125c9d;
+}

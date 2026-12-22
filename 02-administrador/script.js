@@ -670,137 +670,152 @@ createScrollableSelect("availabilityDepartmentFilter");
 // 17. MOSTRAR FUNCIONARIOS EN DISPONIBILIDAD
 // ==================================================
 
+const availabilityEditor = document.getElementById("availabilityEditor");
+const availabilityEditorForm = document.getElementById(
+  "availabilityEditorForm",
+);
+const editorPerson = document.getElementById("availabilityEditorPerson");
+const editorCurrent = document.getElementById("availabilityEditorCurrent");
+const editorStatus = document.getElementById("availabilityEditorStatus");
+const editorTimeField = document.getElementById("availabilityEditorTimeField");
+const editorTime = document.getElementById("availabilityEditorTime");
+
+let personBeingEdited = null;
+
+function updateAvailabilityEditorTime() {
+  const isMeeting = editorStatus.value === "En reunión";
+
+  editorTimeField.hidden = !isMeeting;
+  editorTime.disabled = !isMeeting;
+  editorTime.required = isMeeting;
+  editorTime.setCustomValidity("");
+}
+
+function openAvailabilityEditor(person) {
+  personBeingEdited = person;
+
+  editorPerson.textContent = person.name;
+  editorCurrent.textContent = person.availability || "Sin estado registrado";
+  editorStatus.value = person.availability || "";
+
+  // El estado inicial no es una opción editable.
+  if (editorStatus.selectedIndex === -1) {
+    editorStatus.value = "";
+  }
+
+  editorTime.value =
+    person.availability === "En reunión" ? person.estimatedEnd || "" : "";
+
+  updateAvailabilityEditorTime();
+  availabilityEditor.showModal();
+  editorStatus.focus();
+}
+
+editorStatus.addEventListener("change", updateAvailabilityEditorTime);
+editorTime.addEventListener("input", () => editorTime.setCustomValidity(""));
+
+document
+  .getElementById("availabilityEditorCancel")
+  .addEventListener("click", () => {
+    availabilityEditor.close();
+  });
+
+availabilityEditor.addEventListener("close", () => {
+  personBeingEdited = null;
+  availabilityEditorForm.reset();
+  updateAvailabilityEditorTime();
+});
+
+availabilityEditorForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!personBeingEdited) return;
+
+  const person = personBeingEdited;
+  const newStatus = editorStatus.value;
+  const newEnd = newStatus === "En reunión" ? editorTime.value : "—";
+  const now = new Date();
+
+  if (newStatus === "En reunión") {
+    const [hours, minutes] = newEnd.split(":").map(Number);
+    const end = new Date(now);
+    end.setHours(hours, minutes, 0, 0);
+
+    if (!(end > now)) {
+      editorTime.setCustomValidity("Indica una hora posterior a la actual.");
+      editorTime.reportValidity();
+      return;
+    }
+  }
+
+  const previousAvailability = person.availability;
+  const previousEstimatedEnd = person.estimatedEnd;
+
+  if (newStatus !== previousAvailability || newEnd !== previousEstimatedEnd) {
+    person.availability = newStatus;
+    person.estimatedEnd = newEnd;
+    person.updatedAt = now.toLocaleString("es-CL", {
+      dateStyle: "short",
+      timeStyle: "short",
+    });
+
+    saveAvailability(person, previousAvailability, previousEstimatedEnd);
+    updateAvailabilityCards();
+  }
+
+  availabilityEditor.close();
+  applyAvailabilityFilters();
+});
+
 function renderAvailabilityTable(officials = municipalOfficials) {
   const tableBody = document.getElementById("availabilityTableBody");
-
   if (!tableBody) return;
 
-  tableBody.innerHTML = "";
+  tableBody.replaceChildren();
 
   if (officials.length === 0) {
-    tableBody.innerHTML = `
-      <tr>
-        <td colspan="8">No hay funcionarios registrados.</td>
-      </tr>
-    `;
+    const cell = tableBody.insertRow().insertCell();
+    cell.colSpan = 8;
+    cell.textContent = "No se encontraron funcionarios.";
     return;
   }
 
-  const statuses = [
-    "Disponible",
-    "En reunión",
-    "En terreno",
-    "Ocupado",
-    "Fuera de oficina",
-  ];
-
   officials.forEach((person) => {
-    const row = document.createElement("tr");
+    const row = tableBody.insertRow();
+    const availability = person.availability || "Sin estado registrado";
 
-    // Datos generales
-    [person.name, person.position, person.direction, person.department].forEach(
-      (value) => {
-        const cell = document.createElement("td");
-        cell.textContent = value;
-        row.appendChild(cell);
-      },
+    [
+      person.name,
+      person.position,
+      person.direction,
+      person.department,
+      availability,
+      availability === "En reunión" ? person.estimatedEnd || "—" : "—",
+      person.updatedAt || "—",
+    ].forEach((value) => {
+      row.insertCell().textContent = value || "—";
+    });
+
+    const actionCell = row.insertCell();
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.className = "availability-edit-button";
+    editButton.textContent = "Editar";
+    editButton.setAttribute(
+      "aria-label",
+      `Editar disponibilidad de ${person.name}`,
     );
+    editButton.addEventListener("click", () => openAvailabilityEditor(person));
+    actionCell.appendChild(editButton);
 
-    // Selector de disponibilidad
-    const statusCell = document.createElement("td");
-    const statusSelect = document.createElement("select");
-
-    statusSelect.className = "availability-status-select";
-
-    const initialOption = document.createElement("option");
-    initialOption.value = "Sin estado registrado";
-    initialOption.textContent = "Sin estado registrado";
-    statusSelect.appendChild(initialOption);
-
-    statuses.forEach((status) => {
-      const option = document.createElement("option");
-      option.value = status;
-      option.textContent = status;
-      statusSelect.appendChild(option);
-    });
-
-    statusSelect.value = person.availability;
-
-    statusSelect.addEventListener("change", function () {
-      person.availability = statusSelect.value;
-      if (person.availability !== "En reunión") {
-        person.estimatedEnd = "—";
-      }
-
-      person.updatedAt = new Date().toLocaleString("es-CL", {
-        dateStyle: "short",
-        timeStyle: "short",
-      });
-
-      saveAvailability(person);
-      updateAvailabilityCards();
-
-      if (typeof applyAvailabilityFilters === "function") {
-        applyAvailabilityFilters();
-      } else {
-        renderAvailabilityTable();
-      }
-    });
-    statusCell.appendChild(statusSelect);
-    row.appendChild(statusCell);
-
-    // Término estimado
-    const endCell = document.createElement("td");
-
-    if (person.availability === "En reunión") {
-      const endTimeInput = document.createElement("input");
-
-      endTimeInput.type = "time";
-      endTimeInput.className = "availability-time-input";
-
-      endTimeInput.value =
-        person.estimatedEnd && person.estimatedEnd !== "—"
-          ? person.estimatedEnd
-          : "";
-
-      endTimeInput.addEventListener("change", function () {
-        const previousAvailability = person.availability;
-        const previousEstimatedEnd = person.estimatedEnd;
-
-        person.estimatedEnd = endTimeInput.value || "—";
-
-        person.updatedAt = new Date().toLocaleString("es-CL", {
-          dateStyle: "short",
-          timeStyle: "short",
-        });
-
-        saveAvailability(person, previousAvailability, previousEstimatedEnd);
-
-        applyAvailabilityFilters();
-      });
-
-      endCell.appendChild(endTimeInput);
-    } else {
-      endCell.textContent = person.estimatedEnd || "—";
+    if (person.validation) {
+      const validation = document.createElement("small");
+      validation.className = "availability-validation";
+      validation.textContent = person.validation;
+      actionCell.appendChild(validation);
     }
-
-    row.appendChild(endCell);
-
-    // Última actualización
-    const updateCell = document.createElement("td");
-    updateCell.textContent = person.updatedAt;
-    row.appendChild(updateCell);
-
-    // Validación del responsable
-    const actionCell = document.createElement("td");
-    actionCell.textContent = person.validation;
-    row.appendChild(actionCell);
-
-    tableBody.appendChild(row);
   });
 }
 
-// Cargar el directorio al iniciar.
 renderAvailabilityTable();
 // ==================================================
 // FILTROS DEL DIRECTORIO DE FUNCIONARIOS

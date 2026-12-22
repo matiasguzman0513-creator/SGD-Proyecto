@@ -376,6 +376,44 @@
               </table>
             </div>
           </article>
+          <dialog
+            id="availabilityEditor"
+            aria-labelledby="availabilityEditorTitle"
+          >
+            <form id="availabilityEditorForm">
+              <h2 id="availabilityEditorTitle">Editar disponibilidad</h2>
+              <p id="availabilityEditorPerson" class="editor-person"></p>
+              <p>
+                Estado actual: <strong id="availabilityEditorCurrent"></strong>
+              </p>
+
+              <div class="editor-field">
+                <label for="availabilityEditorStatus">Nuevo estado</label>
+                <select id="availabilityEditorStatus" required autofocus>
+                  <option value="">Selecciona un estado</option>
+                  <option value="Disponible">Disponible</option>
+                  <option value="En reunión">En reunión</option>
+                  <option value="En terreno">En terreno</option>
+                  <option value="Ocupado">Ocupado</option>
+                  <option value="Fuera de oficina">Fuera de oficina</option>
+                </select>
+              </div>
+
+              <div class="editor-field" id="availabilityEditorTimeField" hidden>
+                <label for="availabilityEditorTime"
+                  >Término estimado de hoy</label
+                >
+                <input id="availabilityEditorTime" type="time" />
+              </div>
+
+              <div class="editor-actions">
+                <button type="button" id="availabilityEditorCancel">
+                  Cancelar
+                </button>
+                <button type="submit">Guardar cambios</button>
+              </div>
+            </form>
+          </dialog>
         </section>
 
         <!-- =================================
