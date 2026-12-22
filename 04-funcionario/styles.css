@@ -1,0 +1,612 @@
+/* =========================================
+   1. CONFIGURACIÓN GENERAL
+========================================= */
+
+:root {
+  --primary: #073763;
+  --primary-dark: #052746;
+  --primary-light: #eaf2f9;
+  --white: #ffffff;
+  --background: #f4f6f9;
+  --text: #263445;
+  --text-light: #7b8794;
+  --border: #e5eaf0;
+  --success: #21865b;
+  --warning: #d69a28;
+  --danger: #c94b4b;
+  --shadow: 0 3px 14px rgba(20, 40, 65, 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* =========================================
+   2. ESTRUCTURA PRINCIPAL
+========================================= */
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =========================================
+   3. BARRA LATERAL
+========================================= */
+
+.sidebar {
+  width: 265px;
+  min-height: 100vh;
+  background: var(--primary-dark);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  padding: 26px 17px 20px;
+  flex-shrink: 0;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+}
+
+.brand-logo {
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.brand-text h2 {
+  font-size: 19px;
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+}
+
+.brand-text span {
+  display: block;
+  color: #b9c9da;
+  font-size: 10px;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.13);
+  margin: 27px 5px;
+}
+
+/* Navegación */
+
+.sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.nav-section-title {
+  color: #9fb4ca;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  padding: 0 12px;
+  margin-bottom: 12px;
+}
+
+.nav-link,
+.logout-button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 7px;
+  text-decoration: none;
+  color: #c9d5e1;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.nav-link:hover,
+.logout-button:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--white);
+}
+
+.nav-link.active {
+  background: #174d7b;
+  color: var(--white);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #8fc4f0;
+}
+
+.nav-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 19px;
+  line-height: 1;
+}
+
+/* Parte inferior */
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.sidebar-bottom .sidebar-divider {
+  margin: 20px 5px;
+}
+
+.logout-button {
+  color: #e0caca;
+  margin-bottom: 24px;
+}
+
+.logout-button:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: white;
+}
+
+.sidebar-footer {
+  padding: 0 9px;
+  color: #a9bbcd;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.sidebar-footer span {
+  display: block;
+  color: #829bb3;
+}
+
+/* =========================================
+   4. CONTENIDO PRINCIPAL
+========================================= */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 0 34px 35px;
+}
+
+/* Barra superior */
+
+.topbar {
+  min-height: 91px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 30px;
+}
+
+.topbar-heading h1 {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 5px;
+}
+
+.topbar-heading p {
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.user-information strong {
+  display: block;
+  color: var(--text);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.user-information span {
+  color: var(--text-light);
+  font-size: 11px;
+}
+
+/* =========================================
+   5. SECCIONES
+========================================= */
+
+.content-section {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+
+.content-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-intro {
+  margin-bottom: 22px;
+}
+
+.section-intro h2 {
+  font-size: 20px;
+  color: var(--primary-dark);
+  margin-bottom: 7px;
+}
+
+.section-intro p {
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+/* =========================================
+   6. BIENVENIDA
+========================================= */
+
+.welcome-section {
+  background: linear-gradient(115deg, #073763, #174f7e);
+  border-radius: 11px;
+  padding: 29px 31px;
+  color: white;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.welcome-label {
+  display: inline-block;
+  color: #c5d9eb;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 11px;
+}
+
+.welcome-section h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.welcome-section p {
+  color: #d5e3ef;
+  font-size: 12px;
+}
+
+/* =========================================
+   7. TARJETAS DE RESUMEN
+========================================= */
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.summary-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 21px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-light);
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 19px;
+}
+
+.card-icon {
+  width: 31px;
+  height: 31px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 16px;
+}
+
+.summary-card h3 {
+  color: var(--primary-dark);
+  font-size: 19px;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.summary-card p {
+  color: var(--text-light);
+  font-size: 11px;
+}
+
+/* =========================================
+   8. TARJETAS DE CONTENIDO
+========================================= */
+
+.content-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 23px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.section-heading h3 {
+  color: var(--primary-dark);
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.section-heading p {
+  color: var(--text-light);
+  font-size: 11px;
+}
+
+.empty-message {
+  color: var(--text-light);
+  font-size: 12px;
+  padding: 17px 0;
+}
+
+/* =========================================
+   9. FORMULARIOS
+========================================= */
+
+#availabilityForm {
+  max-width: 600px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 19px;
+}
+
+.form-group label {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-group select,
+.form-group input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #dce3eb;
+  border-radius: 6px;
+  background: white;
+  color: var(--text);
+  font-size: 12px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.form-group select:focus,
+.form-group input:focus {
+  border-color: #3976a7;
+  box-shadow: 0 0 0 3px rgba(57, 118, 167, 0.1);
+}
+
+.primary-button {
+  min-height: 41px;
+  padding: 0 19px;
+  border: none;
+  border-radius: 6px;
+  background: var(--primary);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.primary-button:hover {
+  background: #0b4b7e;
+}
+
+/* =========================================
+   10. PERFIL
+========================================= */
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 23px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+
+.profile-avatar {
+  width: 59px;
+  height: 59px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.profile-header h3 {
+  color: var(--primary-dark);
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.profile-header p {
+  color: var(--text-light);
+  font-size: 11px;
+}
+
+.profile-information {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.profile-field span {
+  color: var(--text-light);
+  font-size: 11px;
+}
+
+.profile-field strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================================
+   11. RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+  .sidebar {
+    width: 230px;
+  }
+
+  .main-content {
+    padding-left: 23px;
+    padding-right: 23px;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    padding: 16px;
+  }
+
+  .sidebar-divider,
+  .sidebar-footer,
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .sidebar-navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  .nav-section-title {
+    width: 100%;
+  }
+
+  .nav-link {
+    width: auto;
+    flex: 1;
+    min-width: 125px;
+    font-size: 11px;
+  }
+
+  .main-content {
+    padding: 0 16px 25px;
+  }
+
+  .topbar {
+    min-height: 78px;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-information {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-section {
+    padding: 24px 20px;
+  }
+}

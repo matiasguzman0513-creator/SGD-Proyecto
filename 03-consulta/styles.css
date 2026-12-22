@@ -1,0 +1,753 @@
+/* =========================================
+   1. CONFIGURACIÓN GENERAL
+========================================= */
+
+:root {
+  --primary: #07518c;
+  --primary-dark: #07345f;
+  --primary-light: #e8f2fb;
+  --white: #ffffff;
+  --background: #f3f6fa;
+  --text: #243449;
+  --text-light: #718096;
+  --border: #dce5ee;
+
+  --success: #138653;
+  --success-bg: #e3f5ec;
+
+  --warning: #d97706;
+  --warning-bg: #fff2df;
+
+  --danger: #dc3545;
+  --danger-bg: #fde8eb;
+
+  --meeting: #2563c7;
+  --meeting-bg: #e6efff;
+
+  --neutral: #77869a;
+  --neutral-bg: #edf1f5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================================
+   2. ESTRUCTURA PRINCIPAL
+========================================= */
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =========================================
+   3. MENÚ LATERAL
+========================================= */
+
+.sidebar {
+  width: 255px;
+  min-width: 255px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #073b6a, #052e53);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+}
+
+.sidebar-brand {
+  padding: 30px 18px 26px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.brand-logo {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 12px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.brand-logo span {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.sidebar-brand h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.sidebar-brand p {
+  font-size: 13px;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+.sidebar-navigation {
+  padding: 24px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.nav-link,
+.logout-button {
+  width: 100%;
+  min-height: 45px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.86);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.nav-link:hover,
+.logout-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+}
+
+.nav-link.active {
+  background: #1769a8;
+  color: var(--white);
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.nav-icon {
+  width: 21px;
+  min-width: 21px;
+  text-align: center;
+  font-size: 19px;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 18px 12px 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+/* =========================================
+   4. CONTENIDO PRINCIPAL
+========================================= */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  margin-left: 255px;
+  padding: 0 32px 35px;
+}
+
+.topbar {
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+.topbar-label {
+  color: var(--text-light);
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.topbar h2 {
+  font-size: 21px;
+  color: var(--primary-dark);
+}
+
+.user-information {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 800;
+}
+
+.user-information strong {
+  font-size: 13px;
+}
+
+.user-information p {
+  color: var(--text-light);
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+/* =========================================
+   5. NAVEGACIÓN ENTRE SECCIONES
+========================================= */
+
+.content-section {
+  display: none;
+  animation: sectionFade 0.2s ease;
+}
+
+.content-section.active {
+  display: block;
+}
+
+@keyframes sectionFade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   6. BIENVENIDA
+========================================= */
+
+.welcome-panel {
+  min-height: 205px;
+  border-radius: 12px;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  color: var(--white);
+  background:
+    linear-gradient(110deg, rgba(3, 43, 79, 0.95), rgba(7, 81, 140, 0.83)),
+    linear-gradient(135deg, #07518c, #0c6ba9);
+  box-shadow: 0 5px 16px rgba(15, 55, 90, 0.12);
+}
+
+.welcome-panel h1 {
+  font-size: 27px;
+  margin: 10px 0;
+}
+
+.welcome-panel p {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.welcome-panel span {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* =========================================
+   7. TÍTULOS DE SECCIÓN
+========================================= */
+
+.section-heading {
+  margin: 30px 0 20px;
+}
+
+.section-heading h1,
+.section-heading h2 {
+  color: var(--primary-dark);
+  font-size: 21px;
+  margin-bottom: 7px;
+}
+
+.section-heading p {
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+/* =========================================
+   8. ACCESOS PRINCIPALES
+========================================= */
+
+.quick-access-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.quick-access-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 23px 20px;
+  text-align: left;
+  color: var(--text);
+  box-shadow: 0 3px 10px rgba(30, 60, 90, 0.04);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.quick-access-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(30, 60, 90, 0.1);
+  border-color: #a9c9e4;
+}
+
+.quick-access-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.quick-access-card h3 {
+  font-size: 14px;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+
+.quick-access-card p {
+  font-size: 12px;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+
+/* =========================================
+   9. BUSCADORES
+========================================= */
+
+.search-panel,
+.table-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 21px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 10px rgba(30, 60, 90, 0.035);
+}
+
+.search-panel label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 11px;
+}
+
+.search-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.search-controls input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 13px;
+  border: 1px solid #cbd8e5;
+  border-radius: 6px;
+  outline: none;
+  color: var(--text);
+  font-size: 13px;
+  background: var(--white);
+}
+
+.search-controls input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(7, 81, 140, 0.1);
+}
+
+.search-controls button {
+  height: 42px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 6px;
+  background: var(--primary-dark);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.search-controls button:hover {
+  background: var(--primary);
+}
+
+/* =========================================
+   10. TABLAS
+========================================= */
+
+.table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.table-heading h2 {
+  font-size: 15px;
+  color: var(--primary-dark);
+}
+
+.table-heading span {
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+thead {
+  background: #edf3f9;
+}
+
+th {
+  color: var(--primary-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  padding: 14px 12px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  padding: 14px 12px;
+  font-size: 12px;
+  color: var(--text);
+  border-bottom: 1px solid #edf1f5;
+}
+
+tbody tr:hover {
+  background: #f6f9fc;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================
+   11. ORGANIGRAMA Y DIRECTORIO
+========================================= */
+
+#organizationContainer,
+#directoryContainer {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px;
+  min-height: 120px;
+}
+
+/* =========================================
+   12. RESPONSIVE
+========================================= */
+
+@media (max-width: 1050px) {
+  .quick-access-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main-content {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 210px;
+    min-width: 210px;
+  }
+
+  .main-content {
+    margin-left: 210px;
+    padding: 0 15px 25px;
+  }
+
+  .quick-access-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-panel {
+    padding: 25px 20px;
+  }
+
+  .welcome-panel h1 {
+    font-size: 21px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    padding: 18px 0;
+  }
+
+  .user-information p {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    width: 75px;
+    min-width: 75px;
+  }
+
+  .sidebar-brand {
+    padding: 20px 5px;
+  }
+
+  .sidebar-brand h2,
+  .sidebar-brand p {
+    display: none;
+  }
+
+  .brand-logo {
+    width: 45px;
+    height: 45px;
+  }
+
+  .brand-logo span {
+    font-size: 16px;
+  }
+
+  .sidebar-navigation {
+    padding: 18px 7px;
+  }
+
+  .nav-link,
+  .logout-button {
+    justify-content: center;
+    padding: 12px 5px;
+  }
+
+  .nav-link span:last-child,
+  .logout-button span:last-child {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 75px;
+    padding: 0 12px 20px;
+  }
+
+  .search-controls {
+    flex-direction: column;
+  }
+
+  .search-controls button {
+    width: 100%;
+  }
+}
+
+/* ESTADOS DE DISPONIBILIDAD */
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-available {
+  color: #137548;
+  background: #e3f5ec;
+}
+
+.status-meeting {
+  color: #245bb5;
+  background: #e6efff;
+}
+
+.status-field {
+  color: #946000;
+  background: #fff2d8;
+}
+
+.status-busy {
+  color: #b42332;
+  background: #fde8eb;
+}
+
+.status-away {
+  color: #596579;
+  background: #edf1f5;
+}
+
+.status-unknown {
+  color: #667085;
+  background: #edf1f5;
+}
+/* =========================================
+   ORGANIGRAMA - PANEL DE CONSULTAS
+========================================= */
+
+.consult-org-group {
+  margin-bottom: 24px;
+}
+
+.consult-org-group-title {
+  margin: 20px 0 12px;
+  padding: 13px 16px;
+  background: #eaf1f8;
+  border-left: 4px solid var(--primary);
+  border-radius: 6px;
+  color: var(--primary-dark);
+  font-size: 16px;
+}
+
+.consult-org-group-content {
+  padding-left: 12px;
+}
+
+.consult-org-node {
+  margin: 9px 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.consult-org-node summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.consult-org-node summary::-webkit-details-marker {
+  display: none;
+}
+
+.consult-org-node summary::before {
+  content: "+";
+  color: var(--primary);
+  font-weight: 700;
+  margin-right: 5px;
+}
+
+.consult-org-node[open] > summary::before {
+  content: "−";
+}
+
+.consult-org-node-name {
+  flex: 1;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.consult-org-node-type {
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+.consult-org-children {
+  padding: 5px 12px 12px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.consult-org-responsibles {
+  padding: 10px 15px;
+  background: #f8fafc;
+  border-top: 1px solid var(--border);
+}
+
+.consult-org-responsible {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.consult-org-person {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.consult-org-validation {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.validation-pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.validation-matched {
+  background: #d4edda;
+  color: #155724;
+}
+
+.validation-historical {
+  background: #e2e3e5;
+  color: #383d41;
+}
+
+.org-empty-message {
+  padding: 20px;
+  color: var(--text-light);
+  text-align: center;
+}

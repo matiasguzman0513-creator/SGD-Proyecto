@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acceso al SGD | Municipalidad de San Bernardo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <strong>Municipalidad de San Bernardo</strong>
+      <span>Sistema de Gestión de Disponibilidad</span>
+    </header>
+
+    <main class="login-layout">
+      <figure class="municipal-photo">
+        <img
+          src="municipalidad-san-bernardo.webp"
+          alt="Fachada de la Municipalidad de San Bernardo con su mural"
+        />
+      </figure>
+
+      <section class="login-card" aria-labelledby="login-title">
+        <div class="login-heading">
+          <h1 id="login-title">Acceso al SGD</h1>
+          <p>Modo demostración</p>
+        </div>
+
+        <form id="loginForm">
+          <div class="field">
+            <label for="profile">Perfil</label>
+            <select id="profile" name="profile" required>
+              <option value="" selected disabled>Selecciona tu perfil</option>
+              <option value="admin">Administrador / Gestor</option>
+              <option value="consultas">Personal de consultas</option>
+              <option value="funcionario">Funcionario municipal</option>
+            </select>
+          </div>
+
+          <div id="credentialsSection" hidden>
+            <div class="field">
+              <label for="username">Usuario</label>
+              <input
+                id="username"
+                name="username"
+                type="text"
+                autocomplete="username"
+                placeholder="Ingrese su usuario"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="password">Contraseña</label>
+              <div class="password-field">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Ingrese su contraseña"
+                  required
+                />
+                <button
+                  id="togglePassword"
+                  class="toggle-password"
+                  type="button"
+                  aria-label="Mostrar contraseña"
+                ></button>
+              </div>
+            </div>
+
+            <div class="login-options">
+              <label class="remember-option">
+                <input type="checkbox" id="remember" />
+                Recordar usuario
+              </label>
+              <a href="#" id="helpLink">Ayuda de acceso</a>
+            </div>
+
+            <div id="loginMessage" class="login-message" role="status"></div>
+            <button type="submit" class="login-button">Ingresar</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>SGD | Administración Municipal</title>
+
+    <link rel="stylesheet" href="styles.css" />
+    <script src="../municipal-data.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <div class="admin-layout">
+      <!-- =================================
+             1. BARRA LATERAL DE NAVEGACIÓN
+        ================================== -->
+
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-logo">
+            <span>SB</span>
+          </div>
+
+          <div class="brand-text">
+            <h2>SGD Municipal</h2>
+            <p>San Bernardo</p>
+          </div>
+        </div>
+
+        <div class="sidebar-profile">
+          <div class="profile-avatar">A</div>
+
+          <div class="profile-information">
+            <h3 id="adminName">Administrador</h3>
+            <p>Administrador / Gestor</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-navigation">
+          <p class="nav-section-title">MENÚ PRINCIPAL</p>
+
+          <button class="nav-link active" type="button" data-view="dashboard">
+            <span class="nav-icon">⌂</span>
+            <span>Inicio</span>
+          </button>
+
+          <button class="nav-link" type="button" data-view="availability">
+            <span class="nav-icon">◷</span>
+            <span>Gestión de disponibilidad</span>
+          </button>
+
+          <button class="nav-link" type="button" data-view="organization">
+            <span class="nav-icon">▤</span>
+            <span>Organigrama</span>
+          </button>
+
+          <button class="nav-link" type="button" data-view="users">
+            <span class="nav-icon">♧</span>
+            <span>Usuarios</span>
+          </button>
+
+          <button class="nav-link" type="button" data-view="audit">
+            <span class="nav-icon">▧</span>
+            <span>Auditoría</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button class="logout-button" id="logoutButton" type="button">
+            <span class="nav-icon">↪</span>
+            Cerrar sesión
+          </button>
+
+          <div class="sidebar-version">SGD Municipal · Versión 2.0</div>
+        </div>
+      </aside>
+
+      <!-- =================================
+             2. CONTENIDO PRINCIPAL
+        ================================== -->
+
+      <main class="main-content">
+        <!-- BARRA SUPERIOR -->
+
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              class="menu-toggle"
+              id="menuToggle"
+              type="button"
+              aria-label="Abrir menú"
+            >
+              ☰
+            </button>
+
+            <div>
+              <h1>Panel de administración</h1>
+              <p>Gestión del sistema municipal SGD</p>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="topbar-user">
+              <div class="profile-avatar">A</div>
+
+              <div>
+                <strong id="topbarName">Administrador</strong>
+                <span>Administrador / Gestor</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- =================================
+                 3. VISTA: INICIO
+            ================================== -->
+
+        <section class="content-view active" id="view-dashboard">
+          <div class="page-heading">
+            <div>
+              <span class="breadcrumb">General / Inicio</span>
+              <h2>Resumen general</h2>
+              <p>Estado general de disponibilidad municipal.</p>
+            </div>
+          </div>
+
+          <!-- TARJETAS DE ESTADÍSTICAS -->
+
+          <div class="statistics-grid">
+            <article class="stat-card">
+              <div class="stat-information">
+                <p>Total de funcionarios</p>
+                <h3 id="totalEmployees">0</h3>
+                <span>Registros de demostración</span>
+              </div>
+
+              <div class="stat-icon blue">♙</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-information">
+                <p>Disponibles</p>
+                <h3 id="availableCount">0</h3>
+                <span>Disponibilidad declarada</span>
+              </div>
+
+              <div class="stat-icon green">✓</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-information">
+                <p>En reunión</p>
+                <h3 id="meetingCount">0</h3>
+                <span>Requieren hora estimada</span>
+              </div>
+
+              <div class="stat-icon yellow">◷</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-information">
+                <p>En terreno</p>
+                <h3 id="fieldCount">0</h3>
+                <span>Actividad externa declarada</span>
+              </div>
+
+              <div class="stat-icon purple">⌖</div>
+            </article>
+          </div>
+
+          <!-- RESUMEN DE ACTIVIDAD -->
+
+          <div class="dashboard-grid">
+            <article class="content-card">
+              <div class="card-heading">
+                <div>
+                  <h3>Últimos cambios</h3>
+                  <p>Actualizaciones recientes de disponibilidad.</p>
+                </div>
+
+                <button class="text-button" type="button" data-view="audit">
+                  Ver auditoría
+                </button>
+              </div>
+
+              <div class="table-container">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Funcionario</th>
+                      <th>Unidad</th>
+                      <th>Estado</th>
+                      <th>Actualización</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="recentChangesBody">
+                    <tr>
+                      <td colspan="4">No hay registros de demostración.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="content-card quick-access">
+              <div class="card-heading">
+                <div>
+                  <h3>Accesos rápidos</h3>
+                  <p>Accede a las principales funciones del sistema.</p>
+                </div>
+              </div>
+
+              <button type="button" class="quick-link" data-view="availability">
+                Gestión de disponibilidad
+                <span>→</span>
+              </button>
+
+              <button type="button" class="quick-link" data-view="organization">
+                Consultar organigrama
+                <span>→</span>
+              </button>
+
+              <button type="button" class="quick-link" data-view="users">
+                Administrar usuarios
+                <span>→</span>
+              </button>
+
+              <button type="button" class="quick-link" data-view="audit">
+                Consultar auditoría
+                <span>→</span>
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <!-- =================================
+     4. VISTA: GESTIÓN DE DISPONIBILIDAD
+================================== -->
+
+        <section class="content-view" id="view-availability">
+          <div class="page-heading">
+            <div>
+              <span class="breadcrumb">
+                Gestión municipal / Disponibilidad
+              </span>
+
+              <h2>Gestión de disponibilidad</h2>
+
+              <p>
+                Administración y consulta de la disponibilidad de los
+                funcionarios municipales.
+              </p>
+            </div>
+
+            <button class="primary-button" id="addEmployeeButton" type="button">
+              + Nuevo funcionario
+            </button>
+          </div>
+
+          <!-- RESUMEN DEL DIRECTORIO -->
+
+          <div class="statistics-grid">
+            <article class="stat-card">
+              <div class="stat-information">
+                <p>Total de funcionarios</p>
+                <h3 id="directoryTotal">0</h3>
+                <span>Funcionarios registrados</span>
+              </div>
+              <div class="stat-icon blue">♙</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-information">
+                <p>Disponibles</p>
+                <h3 id="directoryAvailable">0</h3>
+                <span>Estado declarado</span>
+              </div>
+              <div class="stat-icon green">✓</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-information">
+                <p>En reunión</p>
+                <h3 id="directoryMeeting">0</h3>
+                <span>Con término estimado</span>
+              </div>
+              <div class="stat-icon yellow">◷</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-information">
+                <p>En terreno</p>
+                <h3 id="directoryField">0</h3>
+                <span>Actividad externa</span>
+              </div>
+              <div class="stat-icon purple">⌖</div>
+            </article>
+          </div>
+
+          <!-- DIRECTORIO COMPLETO -->
+
+          <article class="content-card">
+            <div class="card-heading">
+              <div>
+                <h3>Directorio municipal</h3>
+
+                <p>Busca funcionarios y administra su disponibilidad.</p>
+              </div>
+            </div>
+
+            <!-- FILTROS -->
+
+            <div class="filter-bar">
+              <input
+                type="search"
+                id="availabilitySearch"
+                placeholder="Buscar por nombre o cargo..."
+              />
+
+              <select id="availabilityDepartmentFilter">
+                <option value="">Todas las direcciones</option>
+              </select>
+
+              <select id="availabilityUnitFilter">
+                <option value="">Todos los departamentos</option>
+              </select>
+
+              <select id="availabilityFilter">
+                <option value="">Todos los estados</option>
+                <option value="Disponible">Disponible</option>
+                <option value="En reunión">En reunión</option>
+                <option value="En terreno">En terreno</option>
+                <option value="Ocupado">Ocupado</option>
+                <option value="Fuera de oficina">Fuera de oficina</option>
+              </select>
+            </div>
+
+            <!-- TABLA DE FUNCIONARIOS -->
+
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Funcionario</th>
+                    <th>Cargo</th>
+                    <th>Dirección</th>
+                    <th>Departamento</th>
+                    <th>Disponibilidad</th>
+                    <th>Término estimado</th>
+                    <th>Última actualización</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+
+                <tbody id="availabilityTableBody">
+                  <tr>
+                    <td colspan="8">No hay funcionarios registrados.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- =================================
+     5. VISTA: ORGANIGRAMA MUNICIPAL
+================================== -->
+
+        <section class="content-view" id="view-organization">
+          <div class="page-heading">
+            <div>
+              <span class="breadcrumb"> Gestión municipal / Organigrama </span>
+
+              <h2>Organigrama municipal</h2>
+
+              <p>
+                Estructura organizacional de la Municipalidad de San Bernardo.
+              </p>
+            </div>
+          </div>
+
+          <!-- ESTRUCTURA JERÁRQUICA -->
+
+          <article class="content-card">
+            <div class="card-heading">
+              <div>
+                <h3>Estructura organizacional</h3>
+
+                <p>
+                  Visualización de las dependencias jerárquicas municipales.
+                </p>
+              </div>
+
+              <input
+                type="search"
+                id="organizationSearch"
+                placeholder="Buscar dirección o unidad..."
+              />
+            </div>
+
+            <div id="orgChartTree" class="organization-tree">
+              <p class="empty-state">
+                La estructura municipal se cargará desde los datos de
+                demostración.
+              </p>
+            </div>
+          </article>
+
+          <!-- GESTIÓN DE DEPARTAMENTOS -->
+
+          <article class="content-card organization-management">
+            <div class="card-heading">
+              <div>
+                <h3>Departamentos y unidades</h3>
+
+                <p>
+                  Administración de las dependencias y unidades municipales.
+                </p>
+              </div>
+
+              <button
+                class="primary-button"
+                id="addDepartmentButton"
+                type="button"
+              >
+                + Nueva unidad
+              </button>
+            </div>
+
+            <div class="filter-bar">
+              <input
+                type="search"
+                id="departmentSearch"
+                placeholder="Buscar departamento o unidad..."
+              />
+            </div>
+
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Tipo de unidad</th>
+                    <th>Dependencia superior</th>
+                    <th>Responsable</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+
+                <tbody id="departmentTableBody">
+                  <tr>
+                    <td colspan="5">No hay unidades registradas.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- GESTIÓN DE CARGOS -->
+
+          <article class="content-card organization-management">
+            <div class="card-heading">
+              <div>
+                <h3>Cargos municipales</h3>
+
+                <p>Administración de cargos y autoridades destacadas.</p>
+              </div>
+
+              <button
+                class="primary-button"
+                id="addPositionButton"
+                type="button"
+              >
+                + Nuevo cargo
+              </button>
+            </div>
+
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nombre del cargo</th>
+                    <th>Dirección o unidad</th>
+                    <th>Funcionario asociado</th>
+                    <th>Destacado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+
+                <tbody id="positionsTableBody">
+                  <tr>
+                    <td colspan="5">No hay cargos registrados.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- =================================
+     6. VISTA: USUARIOS
+================================== -->
+
+        <section class="content-view" id="view-users">
+          <div class="page-heading">
+            <div>
+              <span class="breadcrumb"> Administración / Usuarios </span>
+
+              <h2>Usuarios del sistema</h2>
+
+              <p>
+                Administración y consulta de todas las cuentas registradas en
+                SGD.
+              </p>
+            </div>
+
+            <button class="primary-button" id="addUserButton" type="button">
+              + Nuevo usuario
+            </button>
+          </div>
+
+          <article class="content-card">
+            <div class="card-heading">
+              <div>
+                <h3>Directorio de usuarios</h3>
+
+                <p>
+                  El administrador puede consultar todas las cuentas del
+                  sistema.
+                </p>
+              </div>
+            </div>
+
+            <!-- FILTROS DE USUARIOS -->
+
+            <div class="filter-bar">
+              <input
+                type="search"
+                id="userSearch"
+                placeholder="Buscar por usuario o funcionario..."
+              />
+
+              <select id="userProfileFilter">
+                <option value="">Todos los perfiles</option>
+
+                <option value="admin">Administrador / Gestor</option>
+
+                <option value="consultas">Personal de consultas</option>
+
+                <option value="funcionario">Funcionario municipal</option>
+              </select>
+
+              <select id="userStatusFilter">
+                <option value="">Todos los estados</option>
+
+                <option value="Activo">Activo</option>
+
+                <option value="Inactivo">Inactivo</option>
+              </select>
+            </div>
+
+            <!-- TABLA COMPLETA DE USUARIOS -->
+
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Usuario</th>
+                    <th>Funcionario asociado</th>
+                    <th>Dirección / Departamento</th>
+                    <th>Perfil</th>
+                    <th>Estado de cuenta</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+
+                <tbody id="usersTableBody">
+                  <tr>
+                    <td colspan="6">No hay usuarios registrados.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- MATRIZ DE PERMISOS -->
+
+          <article class="content-card organization-management">
+            <div class="card-heading">
+              <div>
+                <h3>Perfiles y permisos</h3>
+
+                <p>
+                  Permisos asignados a los tres perfiles definidos para SGD.
+                </p>
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Operación</th>
+                    <th>Administrador / Gestor</th>
+                    <th>Consultas</th>
+                    <th>Funcionario</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td>Consultar directorio y estados</td>
+                    <td>Permitido</td>
+                    <td>Permitido</td>
+                    <td>No permitido</td>
+                  </tr>
+
+                  <tr>
+                    <td>Actualizar estado propio</td>
+                    <td>Si tiene ficha</td>
+                    <td>No permitido</td>
+                    <td>Permitido</td>
+                  </tr>
+
+                  <tr>
+                    <td>Actualizar terceros</td>
+                    <td>Permitido</td>
+                    <td>No permitido</td>
+                    <td>No permitido</td>
+                  </tr>
+
+                  <tr>
+                    <td>Consultar historial propio</td>
+                    <td>Permitido</td>
+                    <td>No permitido</td>
+                    <td>Permitido</td>
+                  </tr>
+
+                  <tr>
+                    <td>Consultar auditoría general</td>
+                    <td>Permitido</td>
+                    <td>No permitido</td>
+                    <td>No permitido</td>
+                  </tr>
+
+                  <tr>
+                    <td>Gestionar cuentas y roles</td>
+                    <td>Permitido</td>
+                    <td>No permitido</td>
+                    <td>No permitido</td>
+                  </tr>
+
+                  <tr>
+                    <td>Gestionar unidades y cargos</td>
+                    <td>Permitido</td>
+                    <td>No permitido</td>
+                    <td>No permitido</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- FORMULARIO PARA CREAR USUARIOS -->
+          <dialog id="userModal" class="user-modal">
+            <form id="userForm" class="user-modal-form">
+              <div class="card-heading">
+                <div>
+                  <h3 id="userModalTitle">Nuevo usuario</h3>
+                  <p>Registra una cuenta para acceder al SGD Municipal.</p>
+                </div>
+                <button type="button" id="closeUserModal" class="text-button">
+                  Cerrar
+                </button>
+              </div>
+
+              <label for="newUsername">Nombre de usuario</label>
+              <input
+                type="text"
+                id="newUsername"
+                required
+                placeholder="Ejemplo: jperez"
+              />
+
+              <label for="newUserOfficial">Funcionario asociado</label>
+              <select id="newUserOfficial" required>
+                <option value="">Seleccionar funcionario</option>
+              </select>
+
+              <label for="newUserPassword">Contraseña de demostración</label>
+              <input
+                type="password"
+                id="newUserPassword"
+                required
+                minlength="4"
+                placeholder="Mínimo 4 caracteres"
+              />
+
+              <label for="newUserProfile">Perfil</label>
+              <select id="newUserProfile" required>
+                <option value="admin">Administrador / Gestor</option>
+                <option value="consultas">Personal de consultas</option>
+                <option value="funcionario">Funcionario municipal</option>
+              </select>
+
+              <label for="newUserStatus">Estado de la cuenta</label>
+              <select id="newUserStatus" required>
+                <option value="Activo">Activo</option>
+                <option value="Inactivo">Inactivo</option>
+              </select>
+
+              <div class="filter-bar">
+                <button type="submit" class="primary-button">
+                  Guardar usuario
+                </button>
+                <button type="button" id="cancelUserModal" class="text-button">
+                  Cancelar
+                </button>
+              </div>
+            </form>
+          </dialog>
+        </section>
+
+        <!-- =================================
+     7. VISTA: AUDITORÍA
+================================== -->
+
+        <section class="content-view" id="view-audit">
+          <div class="page-heading">
+            <div>
+              <span class="breadcrumb"> Administración / Auditoría </span>
+
+              <h2>Auditoría del sistema</h2>
+
+              <p>
+                Consulta del historial de modificaciones y de las consultas de
+                disponibilidad.
+              </p>
+            </div>
+          </div>
+
+          <!-- HISTORIAL DE MODIFICACIONES -->
+
+          <article class="content-card">
+            <div class="card-heading">
+              <div>
+                <h3>Historial de modificaciones</h3>
+
+                <p>
+                  Registro de cambios realizados en la disponibilidad de los
+                  funcionarios.
+                </p>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <input
+                type="search"
+                id="auditSearch"
+                placeholder="Buscar funcionario o responsable..."
+              />
+
+              <select id="auditStatusFilter">
+                <option value="">Todos los estados</option>
+
+                <option value="Disponible">Disponible</option>
+                <option value="En reunión">En reunión</option>
+                <option value="En terreno">En terreno</option>
+                <option value="Ocupado">Ocupado</option>
+                <option value="Fuera de oficina">Fuera de oficina</option>
+              </select>
+            </div>
+
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Funcionario afectado</th>
+                    <th>Estado anterior</th>
+                    <th>Estado nuevo</th>
+                    <th>Actor responsable</th>
+                    <th>Origen</th>
+                    <th>Fecha y hora</th>
+                  </tr>
+                </thead>
+
+                <tbody id="auditTableBody">
+                  <tr>
+                    <td colspan="6">No hay modificaciones registradas.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- HISTORIAL DE CONSULTAS -->
+
+          <article class="content-card organization-management">
+            <div class="card-heading">
+              <div>
+                <h3>Historial de consultas de disponibilidad</h3>
+
+                <p>
+                  Registro de las consultas realizadas por los usuarios sobre
+                  funcionarios municipales.
+                </p>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <input
+                type="search"
+                id="consultationSearch"
+                placeholder="Buscar usuario o funcionario consultado..."
+              />
+
+              <select id="consultationTypeFilter">
+                <option value="">Todos los tipos de consulta</option>
+
+                <option value="Disponibilidad individual">
+                  Disponibilidad individual
+                </option>
+
+                <option value="Búsqueda en directorio">
+                  Búsqueda en directorio
+                </option>
+
+                <option value="Consulta por unidad">Consulta por unidad</option>
+              </select>
+            </div>
+
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Usuario que consulta</th>
+                    <th>Perfil</th>
+                    <th>Funcionario consultado</th>
+                    <th>Unidad municipal</th>
+                    <th>Estado visualizado</th>
+                    <th>Tipo de consulta</th>
+                    <th>Fecha y hora</th>
+                  </tr>
+                </thead>
+
+                <tbody id="consultationTableBody">
+                  <tr>
+                    <td colspan="7">No hay consultas registradas.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

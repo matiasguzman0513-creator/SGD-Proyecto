@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SGD | Panel del Funcionario</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="dashboard-container">
+      <!-- BARRA LATERAL -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-logo">SGD</div>
+          <div class="brand-text">
+            <h2>SGD</h2>
+            <span>Municipalidad de San Bernardo</span>
+          </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <nav class="sidebar-navigation">
+          <p class="nav-section-title">MENÚ PRINCIPAL</p>
+
+          <a href="#inicio" class="nav-link active" data-section="inicio">
+            <span class="nav-icon">⌂</span>
+            <span>Inicio</span>
+          </a>
+
+          <a
+            href="#disponibilidad"
+            class="nav-link"
+            data-section="disponibilidad"
+          >
+            <span class="nav-icon">◷</span>
+            <span>Mi disponibilidad</span>
+          </a>
+
+          <a href="#historial" class="nav-link" data-section="historial">
+            <span class="nav-icon">▤</span>
+            <span>Mi historial</span>
+          </a>
+
+          <a href="#perfil" class="nav-link" data-section="perfil">
+            <span class="nav-icon">♙</span>
+            <span>Mi perfil</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-divider"></div>
+
+          <button type="button" class="logout-button" id="logoutButton">
+            <span class="nav-icon">⇥</span>
+            <span>Cerrar sesión</span>
+          </button>
+
+          <div class="sidebar-footer">
+            Sistema de Gestión de Disponibilidad
+            <span>Municipalidad de San Bernardo</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CONTENIDO PRINCIPAL -->
+      <main class="main-content">
+        <!-- BARRA SUPERIOR -->
+        <header class="topbar">
+          <div class="topbar-heading">
+            <h1 id="pageTitle">Inicio</h1>
+            <p>Panel del funcionario municipal</p>
+          </div>
+
+          <div class="topbar-user">
+            <div class="user-avatar" id="userAvatar">F</div>
+
+            <div class="user-information">
+              <strong id="headerUserName">Funcionario municipal</strong>
+              <span>Funcionario</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- SECCIÓN INICIO -->
+        <section class="content-section active" id="inicio">
+          <div class="welcome-section">
+            <div>
+              <span class="welcome-label">PANEL PERSONAL</span>
+              <h2>Bienvenido al SGD</h2>
+              <p>Consulta y administra tu disponibilidad municipal.</p>
+            </div>
+          </div>
+
+          <div class="dashboard-cards">
+            <article class="summary-card">
+              <div class="card-heading">
+                <span>Mi disponibilidad actual</span>
+                <span class="card-icon">◷</span>
+              </div>
+              <h3 id="currentAvailability">Sin estado registrado</h3>
+              <p>Estado actual</p>
+            </article>
+
+            <article class="summary-card">
+              <div class="card-heading">
+                <span>Última actualización</span>
+                <span class="card-icon">◷</span>
+              </div>
+              <h3 id="lastUpdate">Sin registros</h3>
+              <p>Fecha de modificación</p>
+            </article>
+
+            <article class="summary-card">
+              <div class="card-heading">
+                <span>Movimientos registrados</span>
+                <span class="card-icon">▤</span>
+              </div>
+              <h3 id="totalMovements">0</h3>
+              <p>Actividad de mi cuenta</p>
+            </article>
+          </div>
+
+          <div class="content-card">
+            <div class="section-heading">
+              <div>
+                <h3>Actividad reciente</h3>
+                <p>Últimos movimientos de tu disponibilidad.</p>
+              </div>
+            </div>
+
+            <div id="recentActivity" class="activity-container">
+              <p class="empty-message">
+                Todavía no hay movimientos registrados.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN MI DISPONIBILIDAD -->
+        <section class="content-section" id="disponibilidad">
+          <div class="section-intro">
+            <h2>Mi disponibilidad</h2>
+            <p>Consulta y administra tu estado de disponibilidad municipal.</p>
+          </div>
+
+          <div class="content-card">
+            <div class="section-heading">
+              <div>
+                <h3>Estado actual</h3>
+                <p>Información de tu disponibilidad.</p>
+              </div>
+            </div>
+
+            <div id="availabilityDetails">
+              <p class="empty-message">Sin estado registrado.</p>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <div class="section-heading">
+              <div>
+                <h3>Actualizar disponibilidad</h3>
+                <p>Selecciona el estado que representa tu situación actual.</p>
+              </div>
+            </div>
+
+            <form id="availabilityForm">
+              <div class="form-group">
+                <label for="availabilityStatus">Nuevo estado</label>
+                <select id="availabilityStatus" required>
+                  <option value="">Seleccionar disponibilidad</option>
+                  <option value="Disponible">Disponible</option>
+                  <option value="En reunión">En reunión</option>
+                  <option value="En terreno">En terreno</option>
+                  <option value="Ocupado">Ocupado</option>
+                  <option value="Fuera de oficina">Fuera de oficina</option>
+                </select>
+              </div>
+              <div class="form-group" id="estimatedEndGroup" hidden>
+                <label for="availabilityEnd">Término estimado</label>
+                <input type="time" id="availabilityEnd" />
+              </div>
+
+              <button type="submit" class="primary-button">
+                Guardar disponibilidad
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- SECCIÓN MI HISTORIAL -->
+        <section class="content-section" id="historial">
+          <div class="section-intro">
+            <h2>Mi historial</h2>
+            <p>
+              Consulta los cambios de disponibilidad realizados en tu cuenta.
+            </p>
+          </div>
+
+          <div class="content-card">
+            <div class="section-heading">
+              <div>
+                <h3>Registro de movimientos</h3>
+                <p>
+                  Se identificará si cada modificación fue realizada por ti o
+                  por un administrador.
+                </p>
+              </div>
+            </div>
+
+            <div id="historyContainer">
+              <p class="empty-message">
+                Todavía no hay movimientos registrados.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN MI PERFIL -->
+        <section class="content-section" id="perfil">
+          <div class="section-intro">
+            <h2>Mi perfil</h2>
+            <p>Información de identificación dentro del sistema municipal.</p>
+          </div>
+
+          <div class="content-card">
+            <div class="profile-header">
+              <div class="profile-avatar" id="profileAvatar">F</div>
+              <div>
+                <h3 id="profileName">Funcionario municipal</h3>
+                <p>Funcionario municipal</p>
+              </div>
+            </div>
+
+            <div class="profile-information">
+              <div class="profile-field">
+                <span>Cargo</span>
+                <strong id="profilePosition">Por asignar</strong>
+              </div>
+
+              <div class="profile-field">
+                <span>Dirección</span>
+                <strong id="profileDepartment">Por asignar</strong>
+              </div>
+
+              <div class="profile-field">
+                <span>Departamento</span>
+                <strong id="profileUnit">Por asignar</strong>
+              </div>
+
+              <div class="profile-field">
+                <span>Perfil de acceso</span>
+                <strong>Funcionario</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

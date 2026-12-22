@@ -1,0 +1,425 @@
+:root {
+  color-scheme: light;
+  --navy: #0b2e4c;
+  --blue: #125c9d;
+  --turquoise: #12bbc8;
+  --canvas: #faf8f4;
+  --ink: #102b46;
+  --muted: #526174;
+  --border: #a9b7c5;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.4rem;
+  padding: 1.25rem clamp(1rem, 4vw, 4rem);
+  color: white;
+  background: var(--navy);
+  border-bottom: 3px solid var(--turquoise);
+}
+
+.site-header strong {
+  padding-inline-start: 0.85rem;
+  border-inline-start: 5px solid var(--turquoise);
+  font-size: clamp(1.125rem, 2.2vw, 1.75rem);
+}
+
+.site-header span {
+  font-size: 0.95rem;
+  color: #e2edf5;
+}
+
+.login-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  max-width: 1440px;
+  min-height: 76vh;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.municipal-photo {
+  position: relative;
+  isolation: isolate;
+  margin: 0 0 0.55rem;
+}
+
+.municipal-photo::after {
+  position: absolute;
+  z-index: -1;
+  inset: -0.35rem -0.45rem -0.55rem 0.5rem;
+  border: 3px solid var(--turquoise);
+  border-radius: 8% 0.75rem 20% 0.75rem;
+  content: "";
+}
+
+.municipal-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 6 / 4;
+  object-fit: cover;
+  object-position: 75% center;
+  border-radius: 8% 0.75rem 20% 0.75rem;
+}
+
+.login-card {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: white;
+  border: 1px solid #ccd6de;
+  border-radius: 1rem;
+}
+
+.login-heading {
+  margin-bottom: 1.5rem;
+  padding-inline-start: 0.85rem;
+  border-inline-start: 4px solid var(--turquoise);
+}
+
+.login-heading h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.35rem);
+  line-height: 1.15;
+}
+
+.login-heading p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.field > label {
+  font-weight: 650;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.85rem;
+  padding: 0.55rem 0.75rem;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-inline-end: 3.2rem;
+}
+
+.toggle-password {
+  position: absolute;
+  inset: 0 0.15rem 0 auto;
+  display: grid;
+  width: 2.75rem;
+  place-items: center;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.toggle-password svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+}
+
+.remember-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.remember-option input {
+  accent-color: var(--blue);
+}
+
+.login-options a {
+  color: var(--blue);
+}
+
+.login-message:not(:empty) {
+  margin-top: 0.75rem;
+}
+
+.login-button {
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 1.25rem;
+  color: white;
+  background: var(--blue);
+  border: 0;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-button:hover {
+  background: var(--navy);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .login-layout {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  .municipal-photo img {
+    aspect-ratio: 16 / 8;
+  }
+}
+body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+body::before,
+body::after {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  bottom: 0;
+  pointer-events: none;
+  content: "";
+}
+
+body::before {
+  width: clamp(220px, 34vw, 560px);
+  height: clamp(52px, 8vw, 132px);
+  background: #b7edf1;
+  border-top-right-radius: 100% 100%;
+}
+
+body::after {
+  width: clamp(135px, 18vw, 300px);
+  height: clamp(46px, 7vw, 118px);
+  background: #24c6d1;
+  border-top-right-radius: 100% 100%;
+}
+
+#credentialsSection[hidden] {
+  display: none;
+}
+/* Ajuste visual a la maqueta aprobada */
+body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #faf8f3;
+}
+
+/* Ondas inferiores: nacen en el borde izquierdo y caen hacia la derecha. */
+body::before,
+body::after {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 0;
+  width: min(34vw, 570px);
+  height: clamp(68px, 12vh, 120px);
+  border-radius: 0;
+  background: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+  content: "";
+}
+
+body::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 570 120' preserveAspectRatio='none'%3E%3Cpath fill='%23b8ecee' d='M0 0C220 0 320 120 570 120H0Z'/%3E%3Cpath fill='%2326c4ce' d='M0 0C138 0 213 67 290 120H0Z'/%3E%3C/svg%3E");
+}
+
+body::after {
+  content: none;
+}
+
+/* Cabecera institucional */
+.site-header {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(72px, 10.4vh, 104px);
+  padding: 0.8rem 12vw 0.8rem 3.9vw;
+  gap: 0.45rem clamp(0.8rem, 2vw, 2rem);
+  background: #102f46;
+}
+
+.site-header strong {
+  padding-inline-start: 1.05rem;
+  border-inline-start: 7px solid #23cbd5;
+  font-size: clamp(1.2rem, min(2.65vw, 4.7vh), 2.75rem);
+}
+
+.site-header span {
+  padding-inline-start: clamp(0.8rem, 2vw, 2rem);
+  border-inline-start: 1px solid #d7e2eb;
+  color: white;
+  font-size: clamp(0.9rem, min(1.9vw, 3.2vh), 2rem);
+}
+
+.site-header::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 15vw;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 100' preserveAspectRatio='none'%3E%3Cpath fill='%2329cbd3' d='M0 100C65 100 114 57 158 0H250V100Z'/%3E%3Cpath fill='%23115c9c' d='M42 100C125 91 188 40 219 0H250V100Z'/%3E%3C/svg%3E")
+    right center / 100% 100% no-repeat;
+  pointer-events: none;
+  content: "";
+}
+
+/* En escritorio, la tarjeta mide cerca del 35% del ancho. */
+.login-layout {
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: 1.4vw;
+  max-width: none;
+  min-height: 0;
+  padding: clamp(28px, 4.65vh, 46px) 1.45vw 4.5vh 0;
+}
+
+.municipal-photo {
+  margin: 0;
+  transform: translateY(-0.35vh);
+}
+
+.municipal-photo img {
+  width: 100%;
+  height: clamp(340px, 66vh, 690px);
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: 72% center;
+  border-radius: 16% 0.6rem 19% 0;
+}
+
+.municipal-photo::after {
+  inset: -1rem -0.2rem -0.65rem 29%;
+  border: 0;
+  border-top: 4px solid #3acbd3;
+  border-right: 4px solid #3acbd3;
+  border-bottom: 4px solid #3acbd3;
+  border-radius: 42% 2rem 24% 6%;
+}
+
+.login-card {
+  align-self: start;
+  min-height: 76vh;
+  padding: clamp(1.25rem, 2.6vw, 2.75rem);
+  background: #fffdf9;
+  border-color: #c6cfd6;
+  border-radius: 1.2rem;
+}
+
+.login-heading {
+  margin-bottom: clamp(1.25rem, 3.9vh, 2.4rem);
+  padding-inline-start: 0.95rem;
+  border-inline-start: 7px solid #14c1cc;
+}
+
+.login-heading h1 {
+  font-size: clamp(1.85rem, min(3.2vw, 5.75vh), 3.4rem);
+  letter-spacing: -0.035em;
+}
+
+.login-heading p {
+  font-style: italic;
+  font-size: clamp(1rem, 2.45vh, 1.45rem);
+}
+
+.field {
+  gap: 0.45rem;
+  margin-bottom: clamp(0.85rem, 2.1vh, 1.25rem);
+}
+
+.field input,
+.field select {
+  min-height: clamp(42px, 6vh, 58px);
+  border-color: #8292a6;
+}
+
+#credentialsSection[hidden] {
+  display: none;
+}
+
+.login-button {
+  min-height: clamp(46px, 7.2vh, 68px);
+  margin-top: clamp(1.25rem, 4vh, 2.5rem);
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    padding-inline: 1rem;
+  }
+
+  .site-header span {
+    width: 100%;
+    padding-inline-start: 1rem;
+    border-inline-start: 0;
+  }
+
+  .login-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1rem 1rem 5rem;
+  }
+
+  .municipal-photo img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .login-card {
+    min-height: 0;
+  }
+
+  body::before {
+    width: 65vw;
+  }
+}

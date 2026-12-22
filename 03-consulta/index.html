@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel de Consultas | Municipalidad de San Bernardo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="../municipal-data.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- MENÚ LATERAL -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-logo">
+            <span>SB</span>
+          </div>
+
+          <h2>Municipalidad</h2>
+          <p>San Bernardo</p>
+        </div>
+
+        <nav class="sidebar-navigation">
+          <button class="nav-link active" data-section="inicio">
+            <span class="nav-icon">⌂</span>
+            <span>Inicio</span>
+          </button>
+
+          <button class="nav-link" data-section="disponibilidad">
+            <span class="nav-icon">⌕</span>
+            <span>Consultar disponibilidad</span>
+          </button>
+
+          <button class="nav-link" data-section="organigrama">
+            <span class="nav-icon">▤</span>
+            <span>Organigrama</span>
+          </button>
+
+          <button class="nav-link" data-section="directorio">
+            <span class="nav-icon">♙</span>
+            <span>Directorio municipal</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="logout-button" id="logoutButton">
+            <span class="nav-icon">⇥</span>
+            <span>Cerrar sesión</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- CONTENIDO PRINCIPAL -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="topbar-label">Sistema de Gestión de Disponibilidad</p>
+            <h2 id="pageTitle">Inicio</h2>
+          </div>
+
+          <div class="user-information">
+            <div class="user-avatar">G</div>
+            <div>
+              <strong id="headerUserName">Gestor</strong>
+              <p>Personal de consultas</p>
+            </div>
+          </div>
+        </header>
+
+        <!-- INICIO -->
+        <section class="content-section active" id="inicio">
+          <div class="welcome-panel">
+            <div>
+              <p>Municipalidad de San Bernardo</p>
+              <h1>Bienvenido al Panel de Consultas</h1>
+              <span>
+                Consulta la disponibilidad y organización municipal.
+              </span>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <h2>Accesos principales</h2>
+            <p>Selecciona una sección para comenzar.</p>
+          </div>
+
+          <div class="quick-access-grid">
+            <button class="quick-access-card" data-section="disponibilidad">
+              <span class="quick-access-icon">⌕</span>
+              <h3>Consultar disponibilidad</h3>
+              <p>Revisa el estado actual de los funcionarios.</p>
+            </button>
+
+            <button class="quick-access-card" data-section="organigrama">
+              <span class="quick-access-icon">▤</span>
+              <h3>Organigrama</h3>
+              <p>Consulta la estructura municipal.</p>
+            </button>
+
+            <button class="quick-access-card" data-section="directorio">
+              <span class="quick-access-icon">♙</span>
+              <h3>Directorio municipal</h3>
+              <p>Encuentra funcionarios y sus unidades.</p>
+            </button>
+          </div>
+        </section>
+
+        <!-- CONSULTAR DISPONIBILIDAD -->
+        <section class="content-section" id="disponibilidad">
+          <div class="section-heading">
+            <h1>Consultar disponibilidad</h1>
+            <p>
+              Revisa la disponibilidad actual de los funcionarios municipales.
+            </p>
+          </div>
+
+          <div class="search-panel">
+            <label for="availabilitySearch"> Buscar funcionario </label>
+
+            <div class="search-controls">
+              <input
+                type="search"
+                id="availabilitySearch"
+                placeholder="Nombre, cargo o área..."
+              />
+
+              <button id="availabilitySearchButton">Buscar</button>
+            </div>
+          </div>
+
+          <div class="table-panel">
+            <div class="table-heading">
+              <h2>Resultados de búsqueda</h2>
+              <span id="availabilityResultCount">0 funcionarios</span>
+            </div>
+
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Cargo</th>
+                    <th>Área</th>
+                    <th>Estado actual</th>
+                    <th>Última actualización</th>
+                  </tr>
+                </thead>
+
+                <tbody id="availabilityTableBody">
+                  <tr>
+                    <td colspan="5">Los funcionarios aparecerán aquí.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ORGANIGRAMA -->
+        <section class="content-section" id="organigrama">
+          <div class="section-heading">
+            <h1>Organigrama municipal</h1>
+            <p>Consulta la estructura organizacional de la Municipalidad.</p>
+          </div>
+          <div class="search-panel">
+            <div class="search-box">
+              <input
+                type="text"
+                id="organizationSearch"
+                placeholder="Buscar dirección, departamento o responsable..."
+              />
+            </div>
+          </div>
+
+          <div id="organizationContainer">
+            <div id="orgChartTree"></div>
+          </div>
+        </section>
+
+        <!-- DIRECTORIO MUNICIPAL -->
+        <section class="content-section" id="directorio">
+          <div class="section-heading">
+            <h1>Directorio municipal</h1>
+            <p>Consulta los funcionarios, sus cargos y unidades municipales.</p>
+          </div>
+
+          <div class="search-panel">
+            <label for="directorySearch"> Buscar funcionario </label>
+
+            <div class="search-controls">
+              <input
+                type="search"
+                id="directorySearch"
+                placeholder="Nombre, cargo, dirección o departamento..."
+              />
+
+              <button id="directorySearchButton">Buscar</button>
+            </div>
+          </div>
+
+          <div id="directoryContainer">
+            <!-- Aquí se mostrará el directorio municipal. -->
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
