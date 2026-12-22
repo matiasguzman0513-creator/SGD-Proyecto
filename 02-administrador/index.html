@@ -241,24 +241,26 @@
 ================================== -->
 
         <section class="content-view" id="view-availability">
-          <div class="page-heading">
-            <div>
-              <span class="breadcrumb">
-                Gestión municipal / Disponibilidad
-              </span>
-
+          <header class="availability-hero">
+            <div class="availability-hero__content">
               <h2>Gestión de disponibilidad</h2>
+              <p>Datos de demostración</p>
 
-              <p>
-                Administración y consulta de la disponibilidad de los
-                funcionarios municipales.
-              </p>
+              <button
+                class="primary-button"
+                id="addEmployeeButton"
+                type="button"
+              >
+                + Nuevo funcionario
+              </button>
             </div>
 
-            <button class="primary-button" id="addEmployeeButton" type="button">
-              + Nuevo funcionario
-            </button>
-          </div>
+            <img
+              class="availability-hero__photo"
+              src="../01-login/municipalidad-san-bernardo.webp"
+              alt=""
+            />
+          </header>
 
           <!-- RESUMEN DEL DIRECTORIO -->
 
@@ -313,31 +315,42 @@
 
             <!-- FILTROS -->
 
-            <div class="filter-bar">
-              <input
-                type="search"
-                id="availabilitySearch"
-                placeholder="Buscar por nombre o cargo..."
-              />
+            <div class="filter-bar availability-filters">
+              <div class="availability-filter-field">
+                <label for="availabilitySearch"
+                  >Buscar por cargo o responsable</label
+                >
+                <input
+                  type="search"
+                  id="availabilitySearch"
+                  placeholder="Buscar..."
+                />
+              </div>
 
-              <select id="availabilityDepartmentFilter">
-                <option value="">Todas las direcciones</option>
-              </select>
+              <div class="availability-filter-field">
+                <label
+                  id="availabilityDirectionLabel"
+                  for="availabilityDepartmentFilter"
+                >
+                  Dirección
+                </label>
+                <select id="availabilityDepartmentFilter">
+                  <option value="">Todas las direcciones</option>
+                </select>
+              </div>
 
-              <select id="availabilityUnitFilter">
-                <option value="">Todos los departamentos</option>
-              </select>
-
-              <select id="availabilityFilter">
-                <option value="">Todos los estados</option>
-                <option value="Disponible">Disponible</option>
-                <option value="En reunión">En reunión</option>
-                <option value="En terreno">En terreno</option>
-                <option value="Ocupado">Ocupado</option>
-                <option value="Fuera de oficina">Fuera de oficina</option>
-              </select>
+              <div class="availability-filter-field">
+                <label for="availabilityFilter">Estado</label>
+                <select id="availabilityFilter">
+                  <option value="">Todos los estados</option>
+                  <option value="Disponible">Disponible</option>
+                  <option value="En reunión">En reunión</option>
+                  <option value="En terreno">En terreno</option>
+                  <option value="Ocupado">Ocupado</option>
+                  <option value="Fuera de oficina">Fuera de oficina</option>
+                </select>
+              </div>
             </div>
-
             <!-- TABLA DE FUNCIONARIOS -->
 
             <div class="table-container">

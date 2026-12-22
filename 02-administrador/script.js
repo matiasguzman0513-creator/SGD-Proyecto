@@ -566,48 +566,23 @@ loadSavedAvailability();
 // ==================================================
 // CARGAR OPCIONES DE LOS FILTROS DE DISPONIBILIDAD
 // ==================================================
-
 function loadAvailabilityFilters() {
   const directionFilter = document.getElementById(
     "availabilityDepartmentFilter",
   );
-  const unitFilter = document.getElementById("availabilityUnitFilter");
 
-  if (!directionFilter || !unitFilter) {
-    return;
-  }
+  if (!directionFilter) return;
 
-  // Obtener direcciones y departamentos sin repetir.
   const directions = [
     ...new Set(
       municipalOfficials.map((person) => person.direction).filter(Boolean),
     ),
-  ].sort();
+  ].sort((a, b) => a.localeCompare(b, "es"));
 
-  const departments = [
-    ...new Set(
-      municipalOfficials.map((person) => person.department).filter(Boolean),
-    ),
-  ].sort();
-
-  // Cargar direcciones.
-  directionFilter.innerHTML = '<option value="">Todas las direcciones</option>';
+  directionFilter.replaceChildren(new Option("Todas las direcciones", ""));
 
   directions.forEach((direction) => {
-    const option = document.createElement("option");
-    option.value = direction;
-    option.textContent = direction;
-    directionFilter.appendChild(option);
-  });
-
-  // Cargar departamentos.
-  unitFilter.innerHTML = '<option value="">Todos los departamentos</option>';
-
-  departments.forEach((department) => {
-    const option = document.createElement("option");
-    option.value = department;
-    option.textContent = department;
-    unitFilter.appendChild(option);
+    directionFilter.add(new Option(direction, direction));
   });
 }
 
@@ -690,7 +665,6 @@ function createScrollableSelect(selectId) {
 }
 
 createScrollableSelect("availabilityDepartmentFilter");
-createScrollableSelect("availabilityUnitFilter");
 
 // ==================================================
 // 17. MOSTRAR FUNCIONARIOS EN DISPONIBILIDAD
@@ -870,8 +844,6 @@ function applyAvailabilityFilters() {
     "availabilityDepartmentFilter",
   ).value;
 
-  const department = document.getElementById("availabilityUnitFilter").value;
-
   const status = document.getElementById("availabilityFilter").value;
 
   const filteredOfficials = municipalOfficials.filter((person) => {
@@ -882,13 +854,9 @@ function applyAvailabilityFilters() {
 
     const matchesDirection = !direction || person.direction === direction;
 
-    const matchesDepartment = !department || person.department === department;
-
     const matchesStatus = !status || person.availability === status;
 
-    return (
-      matchesSearch && matchesDirection && matchesDepartment && matchesStatus
-    );
+    return matchesSearch && matchesDirection && matchesStatus;
   });
 
   renderAvailabilityTable(filteredOfficials);
@@ -902,10 +870,6 @@ document
 
 document
   .getElementById("availabilityDepartmentFilter")
-  .addEventListener("change", applyAvailabilityFilters);
-
-document
-  .getElementById("availabilityUnitFilter")
   .addEventListener("change", applyAvailabilityFilters);
 
 document
