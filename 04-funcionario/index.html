@@ -8,6 +8,13 @@
   </head>
 
   <body>
+    <header class="employee-masthead">
+      <div class="employee-brand">
+        <strong>Municipalidad de San Bernardo</strong>
+        <span>SGD Municipal</span>
+      </div>
+      <span>Funcionario municipal</span>
+    </header>
     <div class="dashboard-container">
       <!-- BARRA LATERAL -->
       <aside class="sidebar">
@@ -140,52 +147,126 @@
 
         <!-- SECCIÓN MI DISPONIBILIDAD -->
         <section class="content-section" id="disponibilidad">
-          <div class="section-intro">
+          <div class="employee-heading">
             <h2>Mi disponibilidad</h2>
-            <p>Consulta y administra tu estado de disponibilidad municipal.</p>
+            <span>Datos de demostración</span>
           </div>
 
-          <div class="content-card">
-            <div class="section-heading">
-              <div>
-                <h3>Estado actual</h3>
-                <p>Información de tu disponibilidad.</p>
-              </div>
-            </div>
+          <div class="employee-availability">
+            <aside
+              class="employee-card employee-profile"
+              aria-label="Mi estado actual"
+            >
+              <img
+                class="employee-cover"
+                src="../01-login/municipalidad-san-bernardo.webp"
+                alt="Fachada y mural de la Municipalidad de San Bernardo"
+              />
 
-            <div id="availabilityDetails">
-              <p class="empty-message">Sin estado registrado.</p>
-            </div>
-          </div>
+              <div class="employee-profile-body">
+                <div
+                  class="employee-initials"
+                  id="availabilityInitials"
+                  aria-hidden="true"
+                ></div>
+                <h3 id="availabilityPersonName"></h3>
+                <p id="availabilityPersonUnit"></p>
 
-          <div class="content-card">
-            <div class="section-heading">
-              <div>
-                <h3>Actualizar disponibilidad</h3>
-                <p>Selecciona el estado que representa tu situación actual.</p>
+                <div id="availabilityDetails">
+                  <p>Estado actual</p>
+                  <strong
+                    id="availabilitySavedStatus"
+                    class="employee-saved-status"
+                  ></strong>
+                  <p id="availabilitySavedEnd" hidden></p>
+                  <p id="availabilitySavedUpdate"></p>
+                </div>
               </div>
-            </div>
+            </aside>
 
-            <form id="availabilityForm">
-              <div class="form-group">
-                <label for="availabilityStatus">Nuevo estado</label>
-                <select id="availabilityStatus" required>
-                  <option value="">Seleccionar disponibilidad</option>
-                  <option value="Disponible">Disponible</option>
-                  <option value="En reunión">En reunión</option>
-                  <option value="En terreno">En terreno</option>
-                  <option value="Ocupado">Ocupado</option>
-                  <option value="Fuera de oficina">Fuera de oficina</option>
-                </select>
-              </div>
-              <div class="form-group" id="estimatedEndGroup" hidden>
-                <label for="availabilityEnd">Término estimado</label>
-                <input type="time" id="availabilityEnd" />
-              </div>
+            <form id="availabilityForm" class="employee-card employee-editor">
+              <fieldset class="employee-options">
+                <legend>Nuevo estado</legend>
 
-              <button type="submit" class="primary-button">
-                Guardar disponibilidad
-              </button>
+                <div class="employee-option-grid">
+                  <label class="employee-option">
+                    <input
+                      type="radio"
+                      name="availabilityStatus"
+                      value="Disponible"
+                      required
+                    />
+                    <span
+                      class="employee-option-icon available"
+                      aria-hidden="true"
+                      >✓</span
+                    >
+                    <span>Disponible</span>
+                  </label>
+
+                  <label class="employee-option">
+                    <input
+                      type="radio"
+                      name="availabilityStatus"
+                      value="En reunión"
+                    />
+                    <span
+                      class="employee-option-icon meeting"
+                      aria-hidden="true"
+                      >◷</span
+                    >
+                    <span>En reunión</span>
+                  </label>
+
+                  <label class="employee-option">
+                    <input
+                      type="radio"
+                      name="availabilityStatus"
+                      value="En terreno"
+                    />
+                    <span class="employee-option-icon field" aria-hidden="true"
+                      >◎</span
+                    >
+                    <span>En terreno</span>
+                  </label>
+
+                  <label class="employee-option">
+                    <input
+                      type="radio"
+                      name="availabilityStatus"
+                      value="Ocupado"
+                    />
+                    <span class="employee-option-icon busy" aria-hidden="true"
+                      >▣</span
+                    >
+                    <span>Ocupado</span>
+                  </label>
+
+                  <label class="employee-option">
+                    <input
+                      type="radio"
+                      name="availabilityStatus"
+                      value="Fuera de oficina"
+                    />
+                    <span class="employee-option-icon away" aria-hidden="true"
+                      >↗</span
+                    >
+                    <span>Fuera de oficina</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="employee-editor-footer">
+                <div class="employee-time" id="estimatedEndGroup" hidden>
+                  <label for="availabilityEnd">Término estimado de hoy</label>
+                  <input type="time" id="availabilityEnd" />
+                </div>
+
+                <p id="employeeAvailabilityMessage" role="status"></p>
+                <button type="submit" class="employee-save">
+                  Guardar cambios
+                </button>
+              </div>
             </form>
           </div>
         </section>

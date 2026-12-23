@@ -203,44 +203,55 @@ function saveHistory(previousStatus, newStatus, estimatedEnd) {
 
 function renderAvailability() {
   const saved = getCurrentAvailability();
+  const status = saved.availability || "Sin estado registrado";
+  const estimatedEnd = saved.estimatedEnd || "—";
+  const updatedAt = saved.updatedAt || "—";
+  const name = currentOfficial.name;
+  const unit = [currentOfficial.direction, currentOfficial.department]
+    .filter(
+      (value) =>
+        value && value !== "Por asignar" && value !== "Sin dirección asignada",
+    )
+    .filter((value, index, values) => values.indexOf(value) === index)
+    .join(" · ");
 
-  currentOfficial.availability = saved.availability;
-  currentOfficial.estimatedEnd = saved.estimatedEnd || "—";
-  currentOfficial.updatedAt = saved.updatedAt || "—";
+  document.getElementById("currentAvailability").textContent = status;
+  document.getElementById("lastUpdate").textContent = updatedAt;
+  document.getElementById("availabilityPersonName").textContent = name;
+  document.getElementById("availabilityPersonUnit").textContent =
+    unit || "Unidad por asignar";
 
-  document.getElementById("currentAvailability").textContent =
-    currentOfficial.availability;
+  document.getElementById("availabilityInitials").textContent = name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word.charAt(0))
+    .join("")
+    .toUpperCase();
 
-  document.getElementById("lastUpdate").textContent = currentOfficial.updatedAt;
+  const savedStatus = document.getElementById("availabilitySavedStatus");
+  savedStatus.textContent = status;
+  savedStatus.dataset.status = status;
 
-  const details = document.getElementById("availabilityDetails");
+  const savedEnd = document.getElementById("availabilitySavedEnd");
+  savedEnd.hidden = status !== "En reunión" || estimatedEnd === "—";
+  savedEnd.textContent = `Término estimado: ${estimatedEnd}`;
 
-  details.innerHTML = `
-    <div class="profile-information">
-      <div class="profile-field">
-        <span>Estado actual</span>
-        <strong>${escapeHTML(currentOfficial.availability)}</strong>
-      </div>
+  document.getElementById("availabilitySavedUpdate").textContent =
+    updatedAt === "—"
+      ? "Aún no hay actualizaciones."
+      : `Guardado: ${updatedAt}`;
 
-      <div class="profile-field">
-        <span>Término estimado</span>
-        <strong>${escapeHTML(currentOfficial.estimatedEnd)}</strong>
-      </div>
-
-      <div class="profile-field">
-        <span>Última actualización</span>
-        <strong>${escapeHTML(currentOfficial.updatedAt)}</strong>
-      </div>
-    </div>
-  `;
-
-  document.getElementById("availabilityStatus").value =
-    currentOfficial.availability === "Sin estado registrado"
-      ? ""
-      : currentOfficial.availability;
+  for (const option of availabilityForm.querySelectorAll(
+    'input[name="availabilityStatus"]',
+  )) {
+    option.checked = option.value === status;
+  }
 
   document.getElementById("availabilityEnd").value =
-    currentOfficial.estimatedEnd !== "—" ? currentOfficial.estimatedEnd : "";
+    status === "En reunión" && estimatedEnd !== "—" ? estimatedEnd : "";
+
+  updateEstimatedEndVisibility();
 }
 
 // Evitar insertar contenido HTML procedente de datos del usuario.
@@ -259,62 +270,81 @@ function escapeHTML(value) {
 }
 
 function updateEstimatedEndVisibility() {
-  const status = document.getElementById("availabilityStatus").value;
-  const estimatedEndGroup = document.getElementById("estimatedEndGroup");
+  const status =
+    availabilityForm.elements.namedItem("availabilityStatus").value;
+  const isMeeting = status === "En reunión";
+  const endTime = document.getElementById("availabilityEnd");
 
-  estimatedEndGroup.hidden = status === "" || status === "Disponible";
+  document.getElementById("estimatedEndGroup").hidden = !isMeeting;
+  endTime.disabled = !isMeeting;
+  endTime.required = isMeeting;
+  endTime.setCustomValidity("");
 }
 
-document
-  .getElementById("availabilityStatus")
-  .addEventListener("change", function () {
+availabilityForm.addEventListener("change", (event) => {
+  if (event.target.name === "availabilityStatus") {
     updateEstimatedEndVisibility();
+    document.getElementById("employeeAvailabilityMessage").textContent = "";
+  }
+});
+
+document
+  .getElementById("availabilityEnd")
+  .addEventListener("input", (event) => {
+    event.target.setCustomValidity("");
+    document.getElementById("employeeAvailabilityMessage").textContent = "";
   });
 
-// ================================================
-// 7. ACTUALIZAR DISPONIBILIDAD
-// ================================================
-
-availabilityForm.addEventListener("submit", function (event) {
+availabilityForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const newStatus = document.getElementById("availabilityStatus").value;
-  const endTimeInput = document.getElementById("availabilityEnd");
+  const newStatus =
+    availabilityForm.elements.namedItem("availabilityStatus").value;
+  const endTime = document.getElementById("availabilityEnd");
+  const message = document.getElementById("employeeAvailabilityMessage");
+  const now = new Date();
+  const estimatedEnd = newStatus === "En reunión" ? endTime.value : "—";
 
-  if (!newStatus) {
-    alert("Selecciona un estado de disponibilidad.");
+  if (newStatus === "En reunión") {
+    const [hours, minutes] = endTime.value.split(":").map(Number);
+    const end = new Date(now);
+    end.setHours(hours, minutes, 0, 0);
+
+    if (!(end > now)) {
+      endTime.setCustomValidity(
+        "Indica una hora de hoy posterior a la actual.",
+      );
+      endTime.reportValidity();
+      return;
+    }
+  }
+
+  const previous = getCurrentAvailability();
+
+  if (
+    previous.availability === newStatus &&
+    (previous.estimatedEnd || "—") === estimatedEnd
+  ) {
+    message.textContent = "Tu disponibilidad ya está guardada con estos datos.";
     return;
   }
 
-  const previousStatus = getCurrentAvailability().availability;
-
-  const estimatedEnd =
-    newStatus !== "Disponible" && endTimeInput.value ? endTimeInput.value : "—";
-
   currentOfficial.availability = newStatus;
   currentOfficial.estimatedEnd = estimatedEnd;
-
-  currentOfficial.updatedAt = new Date().toLocaleString("es-CL", {
+  currentOfficial.updatedAt = now.toLocaleString("es-CL", {
     dateStyle: "short",
     timeStyle: "short",
   });
 
   saveCurrentAvailability();
-
-  if (
-    previousStatus !== newStatus ||
-    getCurrentAvailability().estimatedEnd !== estimatedEnd
-  ) {
-    saveHistory(previousStatus, newStatus, estimatedEnd);
-  }
+  saveHistory(previous.availability, newStatus, estimatedEnd);
 
   renderAvailability();
   renderHistory();
   renderRecentActivity();
   updateMovementCount();
-  updateEstimatedEndVisibility();
 
-  alert("Tu disponibilidad se ha actualizado correctamente.");
+  message.textContent = "Disponibilidad actualizada.";
 });
 
 // ================================================

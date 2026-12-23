@@ -610,3 +610,326 @@ select {
     padding: 24px 20px;
   }
 }
+/* Perfil institucional */
+:root {
+  --employee-navy: #0b2e4c;
+  --employee-cyan: #26d9df;
+  --employee-border: #c4d2dc;
+  --employee-muted: #526174;
+}
+
+body {
+  background: #faf8f4;
+}
+
+.employee-masthead,
+.employee-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.employee-masthead {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  min-height: 4.5rem;
+  padding: 0.9rem clamp(1rem, 3vw, 2rem);
+  color: #fff;
+  background: var(--employee-navy);
+  border-bottom: 1px solid #406079;
+}
+
+.employee-brand {
+  flex-wrap: wrap;
+  padding-inline-start: 0.7rem;
+  border-inline-start: 4px solid var(--employee-cyan);
+}
+
+.employee-brand strong {
+  font-size: clamp(1rem, 1.7vw, 1.3rem);
+}
+
+.employee-brand span,
+.employee-masthead > span {
+  font-size: 0.875rem;
+}
+
+.dashboard-container,
+.sidebar {
+  min-height: calc(100vh - 4.5rem);
+}
+
+.sidebar {
+  width: 230px;
+  background: var(--employee-navy);
+}
+
+.sidebar-brand,
+.sidebar > .sidebar-divider,
+.sidebar .nav-section-title,
+.sidebar-footer {
+  display: none;
+}
+
+.sidebar .nav-link.active {
+  color: var(--employee-navy);
+  background: var(--employee-cyan);
+  box-shadow: none;
+}
+
+.main-content {
+  padding-top: clamp(1rem, 3vw, 2rem);
+}
+
+/* Los elementos de la antigua cabecera siguen disponibles para el JS. */
+.main-content > .topbar {
+  display: none;
+}
+
+.employee-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.employee-heading h2,
+.employee-options legend {
+  color: var(--employee-navy);
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+}
+
+.employee-heading > span {
+  color: var(--employee-muted);
+  font-size: 0.875rem;
+}
+
+.employee-availability {
+  display: grid;
+  grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.8fr);
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.employee-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--employee-border);
+  border-radius: 0.85rem;
+}
+
+.employee-cover {
+  display: block;
+  width: 100%;
+  height: clamp(9rem, 14vw, 13rem);
+  object-fit: cover;
+  object-position: right center;
+}
+
+.employee-profile-body {
+  padding: 0 1.1rem 1.25rem;
+}
+
+.employee-initials {
+  position: relative;
+  display: grid;
+  width: 3.7rem;
+  height: 3.7rem;
+  margin: -1.85rem auto 0.85rem;
+  place-items: center;
+  color: var(--employee-navy);
+  background: #d6eafa;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  font-weight: 750;
+}
+
+.employee-profile-body h3 {
+  color: var(--employee-navy);
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.employee-profile-body p {
+  margin-top: 0.45rem;
+  color: var(--employee-muted);
+  font-size: 0.875rem;
+}
+
+#availabilityDetails {
+  margin-top: 1rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--employee-border);
+}
+
+.employee-saved-status {
+  display: block;
+  margin-block: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  color: var(--employee-navy);
+  background: #eef2f6;
+  border-radius: 0.45rem;
+}
+
+.employee-saved-status[data-status="Disponible"] {
+  background: #dcfce7;
+}
+.employee-saved-status[data-status="En reunión"] {
+  background: #fef3c7;
+}
+.employee-saved-status[data-status="En terreno"] {
+  background: #dbeafe;
+}
+.employee-saved-status[data-status="Ocupado"] {
+  background: #ffedd5;
+}
+.employee-saved-status[data-status="Fuera de oficina"] {
+  background: #fee2e2;
+}
+
+.employee-editor {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 2vw, 1.6rem);
+}
+
+.employee-options {
+  min-width: 0;
+  border: 0;
+}
+
+.employee-options legend {
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.employee-option-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.employee-option {
+  position: relative;
+  display: grid;
+  min-height: 6.25rem;
+  place-content: center;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 0.8rem;
+  color: var(--employee-navy);
+  border: 1px solid var(--employee-border);
+  border-radius: 0.55rem;
+  text-align: center;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.employee-option input {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  accent-color: #087781;
+}
+
+.employee-option:hover,
+.employee-option:has(input:checked) {
+  background: #e4f8fa;
+  border-color: #087781;
+}
+
+.employee-option:has(input:focus-visible) {
+  outline: 2px solid #125c9d;
+  outline-offset: 2px;
+}
+
+.employee-option-icon {
+  font-size: 1.55rem;
+}
+.employee-option-icon.available {
+  color: #15803d;
+}
+.employee-option-icon.meeting {
+  color: #956000;
+}
+.employee-option-icon.field {
+  color: #1d4ed8;
+}
+.employee-option-icon.busy {
+  color: #a4470e;
+}
+.employee-option-icon.away {
+  color: #b91c1c;
+}
+
+.employee-editor-footer {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.employee-time {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--employee-border);
+}
+
+.employee-time[hidden],
+#availabilitySavedEnd[hidden],
+#employeeAvailabilityMessage:empty {
+  display: none;
+}
+
+.employee-time input {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--employee-border);
+  border-radius: 0.4rem;
+}
+
+.employee-save {
+  justify-self: end;
+  padding: 0.7rem 1.2rem;
+  color: #fff;
+  background: #125c9d;
+  border: 0;
+  border-radius: 0.45rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .employee-availability {
+    grid-template-columns: 1fr;
+  }
+
+  .employee-cover {
+    height: 9rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 100%;
+    min-height: 0;
+  }
+
+  .sidebar .sidebar-bottom {
+    display: block;
+  }
+
+  .sidebar-navigation {
+    margin-top: 0;
+  }
+
+  .employee-option-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
