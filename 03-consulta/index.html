@@ -10,64 +10,48 @@
   </head>
 
   <body>
+    <header class="consult-masthead">
+      <div class="consult-brand">
+        <strong>Municipalidad de San Bernardo</strong>
+        <span>Sistema de Gestión de Disponibilidad (SGD)</span>
+      </div>
+      <span class="consult-role">Secretaría / Consultas</span>
+    </header>
+
     <div class="app-container">
-      <!-- MENÚ LATERAL -->
       <aside class="sidebar">
-        <div class="sidebar-brand">
-          <div class="brand-logo">
-            <span>SB</span>
-          </div>
-
-          <h2>Municipalidad</h2>
-          <p>San Bernardo</p>
-        </div>
-
-        <nav class="sidebar-navigation">
-          <button class="nav-link active" data-section="inicio">
-            <span class="nav-icon">⌂</span>
+        <nav class="sidebar-navigation" aria-label="Menú de Secretaría">
+          <button type="button" class="nav-link active" data-section="inicio">
+            <span class="nav-icon" aria-hidden="true">⌂</span>
             <span>Inicio</span>
           </button>
 
-          <button class="nav-link" data-section="disponibilidad">
-            <span class="nav-icon">⌕</span>
+          <button type="button" class="nav-link" data-section="disponibilidad">
+            <span class="nav-icon" aria-hidden="true">⌕</span>
             <span>Consultar disponibilidad</span>
           </button>
 
-          <button class="nav-link" data-section="organigrama">
-            <span class="nav-icon">▤</span>
+          <button type="button" class="nav-link" data-section="organigrama">
+            <span class="nav-icon" aria-hidden="true">▤</span>
             <span>Organigrama</span>
           </button>
 
-          <button class="nav-link" data-section="directorio">
-            <span class="nav-icon">♙</span>
-            <span>Directorio municipal</span>
+          <button type="button" class="nav-link" data-section="directorio">
+            <span class="nav-icon" aria-hidden="true">♙</span>
+            <span>Directorio</span>
           </button>
         </nav>
 
         <div class="sidebar-footer">
-          <button class="logout-button" id="logoutButton">
-            <span class="nav-icon">⇥</span>
+          <button type="button" class="logout-button" id="logoutButton">
+            <span class="nav-icon" aria-hidden="true">⇥</span>
             <span>Cerrar sesión</span>
           </button>
         </div>
       </aside>
 
-      <!-- CONTENIDO PRINCIPAL -->
       <main class="main-content">
-        <header class="topbar">
-          <div>
-            <p class="topbar-label">Sistema de Gestión de Disponibilidad</p>
-            <h2 id="pageTitle">Inicio</h2>
-          </div>
-
-          <div class="user-information">
-            <div class="user-avatar">G</div>
-            <div>
-              <strong id="headerUserName">Gestor</strong>
-              <p>Personal de consultas</p>
-            </div>
-          </div>
-        </header>
+        <p id="pageTitle" class="visually-hidden">Inicio</p>
 
         <!-- INICIO -->
         <section class="content-section active" id="inicio">
@@ -109,25 +93,44 @@
 
         <!-- CONSULTAR DISPONIBILIDAD -->
         <section class="content-section" id="disponibilidad">
-          <div class="section-heading">
+          <div class="section-heading consult-heading">
             <h1>Consultar disponibilidad</h1>
-            <p>
-              Revisa la disponibilidad actual de los funcionarios municipales.
-            </p>
+            <p>Estado de disponibilidad de los funcionarios municipales</p>
           </div>
 
-          <div class="search-panel">
-            <label for="availabilitySearch"> Buscar funcionario </label>
-
-            <div class="search-controls">
+          <div class="search-panel consult-filters">
+            <div class="consult-filter">
+              <label for="availabilitySearch">Buscar por nombre o cargo</label>
               <input
                 type="search"
                 id="availabilitySearch"
                 placeholder="Nombre, cargo o área..."
               />
-
-              <button id="availabilitySearchButton">Buscar</button>
             </div>
+
+            <div class="consult-filter">
+              <label for="availabilityDirectionFilter">Dirección</label>
+              <select id="availabilityDirectionFilter">
+                <option value="">Todas las direcciones</option>
+              </select>
+            </div>
+
+            <div class="consult-filter">
+              <label for="availabilityStatusFilter">Estado</label>
+              <select id="availabilityStatusFilter">
+                <option value="">Todos los estados</option>
+                <option value="Disponible">Disponible</option>
+                <option value="En reunión">En reunión</option>
+                <option value="En terreno">En terreno</option>
+                <option value="Ocupado">Ocupado</option>
+                <option value="Fuera de oficina">Fuera de oficina</option>
+                <option value="Sin estado registrado">
+                  Sin estado registrado
+                </option>
+              </select>
+            </div>
+
+            <button type="button" id="availabilitySearchButton">Buscar</button>
           </div>
 
           <div class="table-panel">

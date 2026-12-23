@@ -292,6 +292,11 @@ function renderAvailabilityTable() {
       .toLowerCase();
 
   const search = normalize(searchInput.value.trim());
+  const direction = document.getElementById(
+    "availabilityDirectionFilter",
+  ).value;
+  const status = document.getElementById("availabilityStatusFilter").value;
+
   const officials = getOfficials().filter((person) => {
     const searchableText = [
       person.name,
@@ -300,7 +305,11 @@ function renderAvailabilityTable() {
       person.department,
     ].join(" ");
 
-    return normalize(searchableText).includes(search);
+    const matchesSearch = normalize(searchableText).includes(search);
+    const matchesDirection = !direction || person.direction === direction;
+    const matchesStatus = !status || person.availability === status;
+
+    return matchesSearch && matchesDirection && matchesStatus;
   });
 
   resultCount.textContent = `${officials.length} funcionario${officials.length === 1 ? "" : "s"}`;
@@ -450,3 +459,25 @@ window.addEventListener("storage", (event) => {
   renderAvailabilityTable();
   renderDirectory();
 });
+
+const consultationDirectionFilter = document.getElementById(
+  "availabilityDirectionFilter",
+);
+const consultationStatusFilter = document.getElementById(
+  "availabilityStatusFilter",
+);
+
+const consultationDirections = [
+  ...new Set(
+    getOfficials()
+      .map((person) => person.direction)
+      .filter(Boolean),
+  ),
+].sort((a, b) => a.localeCompare(b, "es"));
+
+for (const direction of consultationDirections) {
+  consultationDirectionFilter.add(new Option(direction, direction));
+}
+
+consultationDirectionFilter.addEventListener("change", renderAvailabilityTable);
+consultationStatusFilter.addEventListener("change", renderAvailabilityTable);

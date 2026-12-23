@@ -751,3 +751,256 @@ tbody tr:last-child td {
   color: var(--text-light);
   text-align: center;
 }
+/* Identidad visual de Secretaría */
+:root {
+  --consult-navy: #0b2e4c;
+  --consult-turquoise: #25ccd5;
+  --consult-header-height: 4.5rem;
+  --background: #faf8f4;
+}
+
+.consult-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 110;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--consult-header-height);
+  padding: 0.75rem clamp(1rem, 3vw, 2.5rem);
+  color: #fff;
+  background: var(--consult-navy);
+}
+
+.consult-masthead::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(11vw, 10rem);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 80' preserveAspectRatio='none'%3E%3Cpath fill='%2325ccd5' d='M0 80C65 80 100 39 129 0H180V80Z'/%3E%3Cpath fill='%23125c9d' d='M40 80C100 70 144 33 168 0H180V80Z'/%3E%3C/svg%3E")
+    right center / 100% 100% no-repeat;
+  pointer-events: none;
+  content: "";
+}
+
+.consult-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-inline-start: 0.85rem;
+  border-inline-start: 5px solid var(--consult-turquoise);
+}
+
+.consult-brand strong {
+  font-size: clamp(1rem, 1.65vw, 1.45rem);
+}
+
+.consult-brand span {
+  padding-inline-start: 0.8rem;
+  border-inline-start: 1px solid #9fb6c7;
+  font-size: 0.9rem;
+}
+
+.consult-role {
+  margin-inline-end: min(8vw, 7rem);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.app-container {
+  min-height: calc(100vh - var(--consult-header-height));
+}
+
+.sidebar {
+  position: sticky;
+  top: var(--consult-header-height);
+  align-self: flex-start;
+  width: 230px;
+  min-width: 230px;
+  height: calc(100vh - var(--consult-header-height));
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--consult-navy);
+}
+
+.sidebar .nav-link.active {
+  background: #125c9d;
+  color: #fff;
+  box-shadow: inset 4px 0 var(--consult-turquoise);
+}
+
+.main-content {
+  margin-left: 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+#disponibilidad .consult-heading {
+  margin-bottom: 1.25rem;
+  padding: 0.2rem 0 0.75rem 0.85rem;
+  border-inline-start: 5px solid var(--consult-turquoise);
+}
+
+#disponibilidad .consult-heading h1 {
+  color: var(--consult-navy);
+  font-size: clamp(1.4rem, 2.1vw, 1.85rem);
+}
+
+#disponibilidad .consult-heading p {
+  margin-top: 0.3rem;
+  color: #526174;
+  font-size: 0.95rem;
+}
+
+#disponibilidad .consult-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 0.75rem;
+  padding: 1rem;
+  box-shadow: none;
+}
+
+#disponibilidad .consult-filter {
+  min-width: 0;
+}
+
+#disponibilidad .consult-filter label {
+  margin-bottom: 0.35rem;
+  color: var(--consult-navy);
+  font-size: 0.85rem;
+}
+
+#disponibilidad .consult-filter input,
+#disponibilidad .consult-filter select,
+#availabilitySearchButton {
+  width: 100%;
+  min-height: 2.7rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #a9bac8;
+  border-radius: 0.4rem;
+  font: inherit;
+}
+
+#disponibilidad .consult-filter input,
+#disponibilidad .consult-filter select {
+  color: var(--consult-navy);
+  background: #fff;
+}
+
+#availabilitySearchButton {
+  padding-inline: 1.15rem;
+  border-color: #125c9d;
+  color: #fff;
+  background: #125c9d;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+#disponibilidad .table-panel {
+  overflow: hidden;
+  padding: 0;
+  box-shadow: none;
+}
+
+#disponibilidad .table-heading {
+  margin: 0;
+  padding: 0.75rem 1rem;
+}
+
+#disponibilidad thead {
+  background: #e0eef8;
+}
+
+#disponibilidad td,
+#disponibilidad th {
+  padding: 0.75rem;
+  font-size: 0.875rem;
+}
+
+#disponibilidad td:first-child {
+  font-weight: 650;
+}
+
+#disponibilidad .status-badge {
+  white-space: nowrap;
+}
+
+#disponibilidad .status-meeting {
+  color: #854d0e;
+  background: #fef3c7;
+}
+
+@media (max-width: 1050px) {
+  #disponibilidad .consult-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 750px) {
+  .consult-masthead {
+    position: static;
+  }
+
+  .consult-brand span {
+    display: none;
+  }
+
+  .consult-role {
+    margin-inline-end: 0;
+  }
+
+  .app-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+  }
+
+  .sidebar .sidebar-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.5rem;
+  }
+
+  .sidebar .nav-link,
+  .sidebar .logout-button {
+    width: auto;
+    padding: 0.55rem;
+  }
+
+  .sidebar .nav-link span:last-child,
+  .sidebar .logout-button span:last-child {
+    display: inline;
+  }
+
+  .main-content {
+    width: 100%;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .consult-masthead {
+    flex-wrap: wrap;
+  }
+
+  #disponibilidad .consult-filters {
+    grid-template-columns: 1fr;
+  }
+}
