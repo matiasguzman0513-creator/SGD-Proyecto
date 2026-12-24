@@ -1,0 +1,306 @@
+.mobile-close,
+.mobile-sidebar-role,
+.mobile-role,
+.mobile-scrim { display: none; }
+
+@media (max-width: 768px) {
+  :root { --mobile-gap: 12px; --mobile-padding: 15px; }
+
+  body { background: #f2f6fb; }
+  body.mobile-menu-open { overflow: hidden; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    min-height: 65px;
+    padding: 8px 15px;
+  }
+  .topbar-context {
+    display: grid;
+    align-items: center;
+    gap: 0 10px;
+    line-height: 1.2;
+  }
+  .topbar-context #menuToggle { grid-row: span 2; }
+  .topbar-context h1,
+  .topbar-context #pageTitle { display: none; }
+  .topbar-context .mobile-role {
+    display: block;
+    color: #49637a;
+    font-size: .84rem;
+    font-weight: 500;
+  }
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    min-height: 42px;
+    padding: 6px;
+    background: #f5faff;
+    color: #164d75;
+  }
+  [data-mobile-module="02-administrador"] .topbar-user > div:last-child { display: none; }
+
+  .sidebar {
+    width: min(310px, 85vw);
+    height: 100vh;
+    height: 100dvh;
+    z-index: 10;
+    padding: 17px 14px max(20px, env(safe-area-inset-bottom));
+  }
+  .sidebar-brand {
+    position: relative;
+    justify-items: start;
+    margin: 0 4px;
+    padding: 0 46px 10px 4px;
+    border-bottom: 0;
+  }
+  .sidebar-brand img { width: 111px; }
+  .mobile-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #40627e;
+    border-radius: 8px;
+    color: #fff;
+    background: #1a4366;
+  }
+  .mobile-close svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    fill: none;
+  }
+  .mobile-sidebar-role {
+    display: grid;
+    gap: 4px;
+    padding: 10px 6px 13px;
+    margin-bottom: 13px;
+    border-bottom: 1px solid #46657c;
+  }
+  .mobile-sidebar-role span { font-size: .87rem; color: #bed4e6; }
+  .nav-link, .logout-button { min-height: 44px; }
+  .mobile-scrim:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    display: block;
+    width: 100%;
+    border: 0;
+    background: #0b223d80;
+  }
+
+  .content-section, .content-view.active { gap: var(--mobile-gap); padding: var(--mobile-padding); }
+  .page-heading {
+    flex-wrap: wrap;
+    padding: 9px 0 2px;
+    border: 0;
+    background: transparent;
+  }
+  .page-heading > .square { display: none; }
+  .page-heading h2, .page-heading h1, .home-hero h1, .dashboard-hero h2 {
+    font-size: 1.27rem;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+  }
+  .primary-button, .secondary-button, .edit-button, .home-primary, .quick-link, .home-shortcut {
+    min-height: 44px;
+  }
+  .card-heading { min-height: 0; gap: 8px; padding: 12px 13px; }
+  .card-heading p, .page-heading p { overflow-wrap: anywhere; }
+  .home-hero, .dashboard-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 185px;
+    align-items: center;
+    padding: 126px 20px 20px;
+    background: #0a2948;
+  }
+  .home-hero::before, .dashboard-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 126px;
+    pointer-events: none;
+    background:
+      linear-gradient(to bottom, transparent 65%, #0a2948),
+      url("assets/panorama-san-bernardo.webp") center 63% / cover no-repeat;
+  }
+  .home-hero-content { width: 100%; }
+  .home-hero-content p, .dashboard-hero p { max-width: 31ch; margin: 8px 0 13px; }
+  .home-hero .home-photo { display: none; }
+  .home-hero .photo-credit { position: static; max-width: 100%; width: fit-content; margin-top: 11px; }
+  .home-hero { display: grid; min-height: 0; }
+  .home-hero .photo-credit summary { font-size: .8rem; }
+  .home-hero .photo-credit small { font-size: .8rem; }
+  .home-primary { max-width: 100%; flex-wrap: wrap; }
+  .state-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 0 12px 12px; }
+  .state-card { min-height: 48px; padding: 5px 7px; font-size: .84rem; line-height: 1.25; gap: 5px; }
+  .state-card strong, .state-count { min-width: 19px; flex: none; }
+  .state-card .state-icon { display: none; }
+  [data-mobile-module="03-consulta"] .state-card > strong {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow-wrap: anywhere;
+    padding: 0;
+    background: transparent;
+  }
+  .state-card > span { gap: 5px; }
+  .state-card > span.state-count { width: 24px; height: 26px; }
+  .home-lower, .home-columns, .dashboard-grid { gap: var(--mobile-gap); }
+  .filter-bar { align-items: end; gap: 8px; padding: 0 12px 11px; }
+  .filter-bar > label, .availability-filter-field { flex-basis: calc(50% - 4px); }
+  .availability-filters > label:first-child,
+  .availability-filter-field:first-child,
+  .organization-filters > label:first-child { flex-basis: 100%; }
+  .filter-bar input, .filter-bar select, .schedule input[type="time"], .schedule textarea {
+    height: auto;
+    min-height: 44px;
+    font-size: 1rem;
+  }
+  .filter-bar > input, .filter-bar > select { flex: 1 1 42%; }
+  .filter-bar > input { flex-basis: 100%; }
+  .filter-bar .primary-button { min-height: 44px; }
+  .filter-bar select { padding-right: 4px; }
+  .organization-filters label { min-width: 0; }
+
+  .mobile-table,
+  .mobile-table tbody { display: block; width: 100%; min-width: 0; }
+  .mobile-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .mobile-table tbody { padding: 0 9px 9px; }
+  .mobile-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 10px;
+    margin: 7px 0;
+    padding: 10px;
+    border: 1px solid #dce8f2;
+    border-radius: 8px;
+    background: white;
+  }
+  .mobile-table tbody tr:nth-child(even) { background: #fbfdff; }
+  .mobile-table tbody :is(th, td) {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+    font-size: .88rem;
+  }
+  .mobile-table tbody :is(th, td):first-child {
+    grid-column: 1 / -1;
+    color: #163d5a;
+    font-size: 1rem;
+    font-weight: 750;
+  }
+  .mobile-table tbody :is(th, td)[data-mobile-label]:not(:first-child)::before {
+    content: attr(data-mobile-label);
+    display: block;
+    margin-bottom: 3px;
+    color: #49637a;
+    font-size: .79rem;
+    font-weight: 500;
+  }
+  .mobile-table tbody .mobile-empty-row :is(th, td) { font-size: .88rem; font-weight: 500; }
+  .mobile-table tbody [data-mobile-label="Mensaje"] {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    padding: 7px 8px;
+    border-radius: 6px;
+    background: #edf6fc;
+  }
+  .mobile-table tbody [data-mobile-label="Acciones"] { grid-column: 1 / -1; }
+  .mobile-table tbody [data-mobile-label="Acciones"]::before { display: none !important; }
+  .mobile-table .sgd-state {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    font-size: .84rem;
+  }
+  .mobile-table button.sgd-state { min-height: 42px; text-align: left; }
+  .mobile-table #availabilityTableBody :is([data-mobile-label="Estado actual"], [data-mobile-label="Disponibilidad"]) {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .mobile-table #availabilityTableBody :is([data-mobile-label="Estado actual"], [data-mobile-label="Disponibilidad"])::before { display: none; }
+  .mobile-table #availabilityTableBody tr:not(.mobile-empty-row) > :first-child { grid-column: 1; }
+  .mobile-table #availabilityTableBody :is([data-mobile-label="Cargo"], [data-mobile-label="Entidad / Dirección"]) { grid-column: 1 / -1; }
+  .mobile-table #availabilityTableBody :is([data-mobile-label="Cargo"], [data-mobile-label="Entidad / Dirección"])::before { display: none; }
+  .mobile-table #availabilityTableBody [data-mobile-label="Entidad / Dirección"] { color: #49637a; }
+  .availability-message { max-width: none; min-width: 0; }
+  .table-container { overflow-x: visible; }
+
+  .org-branches, .org-direction-grid, .directory-grid { grid-template-columns: minmax(0, 1fr); }
+  .organization-tree { margin: 0 11px 11px; padding: 10px; }
+  .org-branches { border-left: 1px solid #b9d3e6; padding-left: 8px; gap: 6px; }
+  .org-root { width: 100%; margin-bottom: 8px; }
+  .org-branch, .org-direction { min-height: 0; }
+  .org-branch-title, .org-child, .org-direction { padding: 7px 9px; }
+  .org-toggle > summary, .org-section > summary, .mobile-fold-title, .mobile-history-filters > summary {
+    min-height: 44px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  .org-toggle > summary { padding: 9px 0; }
+  .org-direction-link { display: block; }
+  .mobile-fold-title, .mobile-history-filters > summary { padding: 11px 13px; font-weight: 750; color: #174d78; }
+  .mobile-fold .card-heading { padding-top: 0; }
+  .mobile-fold .card-heading h3 { display: none; }
+  .status-comparison { grid-template-columns: minmax(0, 1fr); }
+  .availability-layout > .status-comparison { grid-row: 1; }
+  .pending { order: 1; }
+  .state-editor .employee-choice { min-height: 44px; }
+  .employee-choice + .employee-choice { margin-top: 0; }
+  .editor-columns .schedule { border-left: 0; padding-left: 0; }
+  .editor-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    background: white;
+  }
+
+  [data-mobile-module="01-login"] .login-layout { display: block; min-height: 100dvh; background: #f6f9fc; }
+  [data-mobile-module="01-login"] .municipal-panel { position: relative; width: 100%; min-height: 172px; }
+  [data-mobile-module="01-login"] .municipal-landscape {
+    inset: 0;
+    opacity: 1;
+    mask-image: none;
+    background: linear-gradient(95deg, #0a2948 20%, #0a2e4d78),
+      url("assets/panorama-san-bernardo.webp") center 53% / cover;
+  }
+  [data-mobile-module="01-login"] .municipal-curve { display: none; }
+  [data-mobile-module="01-login"] .municipal-brand { top: 2.15rem; left: 1.2rem; width: 6.6rem; }
+  [data-mobile-module="01-login"] .municipal-title { top: 2.65rem; right: 1rem; left: 9.15rem; }
+  [data-mobile-module="01-login"] .municipal-title strong { font-size: 1.5rem; }
+  [data-mobile-module="01-login"] .municipal-title p { font-size: .9rem; }
+  [data-mobile-module="01-login"] .login-panel { padding: 16px 15px 20px; }
+  [data-mobile-module="01-login"] .login-card { padding: 19px; }
+  [data-mobile-module="01-login"] .login-heading { margin-bottom: 15px; }
+  [data-mobile-module="01-login"] .login-heading h1 { font-size: 1.35rem; }
+  [data-mobile-module="01-login"] .login-options { font-size: .87rem; }
+  [data-mobile-module="01-login"] .demo-notice { margin-top: 13px; }
+}
+
+@media (min-width: 769px) {
+  .mobile-fold-title,
+  .mobile-history-filters > summary { display: none; }
+}
