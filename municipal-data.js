@@ -1,4 +1,4 @@
-const municipalOrganization = [
+const municipalOrganizationSource = [
   // =========================================
   // ORGANIZACIÓN SUPERIOR
   // =========================================
@@ -826,4 +826,208 @@ const municipalOrganization = [
       },
     ],
   },
+];
+// Puestos prioritarios de V3. El orden conserva la numeración del documento.
+const sgdV3Posts = [
+  ["Alcalde", true],
+  ["Administración Municipal", true],
+  ["Alcaldía", false],
+  ["Secretaría Municipal", true],
+  ["Control de Gestión Municipal", false],
+  ["Gabinete", false],
+  ["Dirección de Rentas", true],
+  ["Dirección de Obras Municipales", true],
+  ["Dirección de Desarrollo Comunitario", true],
+  ["Dirección de Medio Ambiente, Aseo y Ornato", true],
+  ["Dirección de Control", true],
+  ["Dirección de Administración y Finanzas", true],
+  ["Dirección de Tránsito y Transporte Público", true],
+  ["SECPLA", false],
+  ["Dirección de Asesoría Jurídica", true],
+  ["Dirección de Operaciones", true],
+  ["Dirección de Seguridad Pública", true],
+  ["Dirección de Inspección Municipal", false],
+  ["Dirección de Informática", false],
+];
+
+const sgdV3People = new Map(
+  sgdV3Posts.flatMap(([unit, enabled], index) =>
+    enabled
+      ? [[unit, `Persona demo ${String(index + 1).padStart(2, "0")}`]]
+      : [],
+  ),
+);
+
+function projectSgdOrganization(nodes) {
+  return nodes.map(({ responsables, children, ...unit }) => {
+    const name = sgdV3People.get(unit.name);
+
+    return {
+      ...unit,
+      responsables: name ? [{ name }] : [],
+      children: projectSgdOrganization(children || []),
+    };
+  });
+}
+
+const municipalOrganization = projectSgdOrganization(
+  municipalOrganizationSource,
+);
+
+function getSgdV3Officials() {
+  const unitsByName = new Map();
+
+  function visit(nodes) {
+    for (const node of nodes) {
+      unitsByName.set(node.name, node);
+      visit(node.children || []);
+    }
+  }
+
+  visit(municipalOrganization);
+
+  return sgdV3Posts.map(([unit, enabled], index) => {
+    const demoName = `Persona demo ${String(index + 1).padStart(2, "0")}`;
+
+    return {
+      name: demoName,
+      displayName: sgdV3LocalNames[index],
+      position: unitsByName.get(unit)?.type || "Puesto municipal",
+      direction: unit,
+      department: unit,
+      editable: enabled,
+      availability: enabled ? "Sin estado registrado" : "Sin ficha habilitada",
+      estimatedEnd: "—",
+      updatedAt: "—",
+    };
+  });
+}
+
+const sgdTimedStatuses = new Set([
+  "En reunión",
+  "En terreno",
+  "Ocupado",
+  "Fuera de oficina",
+]);
+
+function getSgdExpiryText(expiresAt) {
+  const end = Date.parse(expiresAt);
+  if (!Number.isFinite(end)) return "";
+
+  const remaining = end - Date.now();
+  if (remaining <= 0) return "Vencido";
+
+  const minutes = Math.ceil(remaining / 60000);
+  const hours = Math.floor(minutes / 60);
+
+  return hours
+    ? `Restan ${hours} h ${minutes % 60} min`
+    : `Restan ${minutes} min`;
+}
+
+function updateSgdTimers() {
+  document.querySelectorAll("[data-sgd-expires]").forEach((element) => {
+    element.textContent = getSgdExpiryText(element.dataset.sgdExpires);
+  });
+}
+
+function addSgdOrganizationFilters(searchInput, onChange) {
+  const directions = [];
+
+  function collect(nodes) {
+    for (const node of nodes) {
+      if (node.type === "Dirección") directions.push(node);
+      collect(node.children);
+    }
+  }
+
+  collect(municipalOrganization);
+  directions.sort((a, b) => a.name.localeCompare(b.name, "es"));
+
+  const controls = document.createElement("div");
+  controls.className = "sgd-org-filters";
+
+  function createSelect(labelText, firstOption) {
+    const label = document.createElement("label");
+    const select = document.createElement("select");
+    label.textContent = labelText;
+    select.add(new Option(firstOption, ""));
+    label.appendChild(select);
+    controls.appendChild(label);
+    return { label, select };
+  }
+
+  const direction = createSelect("Dirección", "Todas las direcciones");
+  const department = createSelect("Departamento", "Todos los departamentos");
+  department.label.hidden = true;
+
+  directions.forEach((node, index) => {
+    direction.select.add(new Option(node.name, String(index)));
+  });
+
+  let selectedDirection = null;
+  let departments = [];
+
+  function collectDepartments(nodes) {
+    for (const node of nodes) {
+      if (node.type === "Departamento") departments.push(node);
+      collectDepartments(node.children);
+    }
+  }
+
+  direction.select.addEventListener("change", () => {
+    selectedDirection =
+      direction.select.value === ""
+        ? null
+        : directions[Number(direction.select.value)];
+
+    departments = [];
+    if (selectedDirection) collectDepartments(selectedDirection.children);
+
+    department.select.replaceChildren(
+      new Option("Todos los departamentos", ""),
+    );
+    departments.forEach((node, index) => {
+      department.select.add(new Option(node.name, String(index)));
+    });
+
+    department.label.hidden = !selectedDirection || departments.length === 0;
+    onChange();
+  });
+
+  department.select.addEventListener("change", onChange);
+  searchInput.insertAdjacentElement("afterend", controls);
+
+  return () => {
+    if (!selectedDirection) return municipalOrganization;
+    if (department.select.value === "") return [selectedDirection];
+
+    return [
+      {
+        ...selectedDirection,
+        children: [departments[Number(department.select.value)]],
+      },
+    ];
+  };
+}
+const sgdV3LocalNames = [
+  "Christopher Antonio White Bahamondes",
+  "Cristian Eduardo Troncoso Alarcón",
+  "Joseline Ivett Saavedra Ramos · referencia sin confirmar",
+  "Gloria Pamela González Jerez",
+  "Sin titular identificado",
+  "Sebastián Ayala Gilberto · referencia sin confirmar",
+  "Paola Elizabeth Pérez Paredes",
+  "Cristopher Nicola Karamanoff Olguín",
+  "Daniel Arturo Cartes Castillo",
+  "Jerónimo Pérez Rojas",
+  "Pedro Felipe Uribe Muñoz",
+  "Jaime Martínez (s)",
+  "Juan Carlos Cabrera Campos",
+  "Franco Esteban Guerra Cisternas · referencia sin confirmar",
+  "Álvaro Fernando González Gallardo",
+  "Mónica Aurora Aguilera Báez",
+  "María del Tránsito Novoa Bruna",
+  "Rosa Elvira Rojas Lorca · referencia sin confirmar",
+  "Luis Rubén Inostroza Padilla · referencia sin confirmar",
 ];

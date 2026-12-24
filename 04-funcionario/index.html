@@ -1,346 +1,239 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SGD | Panel del Funcionario</title>
+    <title>Panel de Funcionario | Municipalidad de San Bernardo</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="../municipal-data.js" defer></script>
+    <script src="script.js" defer></script>
   </head>
 
   <body>
-    <header class="employee-masthead">
-      <div class="employee-brand">
-        <strong>Municipalidad de San Bernardo</strong>
-        <span>SGD Municipal</span>
-      </div>
-      <span>Funcionario municipal</span>
-    </header>
-    <div class="dashboard-container">
-      <!-- BARRA LATERAL -->
-      <aside class="sidebar">
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H15v-6H9v6H3z"/></symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M8 3v5m8-5v5M4 10h16m-12 5h4m-4 3h8"/></symbol>
+      <symbol id="icon-audit" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h4"/></symbol>
+      <symbol id="icon-users" viewBox="0 0 24 24"><path d="M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m2-15a3 3 0 0 1 0 6m2 2a5 5 0 0 1 3 5v2"/></symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24"><path d="M15.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM5 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2"/></symbol>
+      <symbol id="icon-exit" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m-1-8h12m-5-5 5 5-5 5"/></symbol>
+      <symbol id="icon-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 7v5l3 2"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM8 12l3 3 5-6"/></symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0zM14 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></symbol>
+    </svg>
+
+    <div class="app-container">
+      <aside class="sidebar" id="sidebar">
         <div class="sidebar-brand">
-          <div class="brand-logo">SGD</div>
-          <div class="brand-text">
-            <h2>SGD</h2>
-            <span>Municipalidad de San Bernardo</span>
-          </div>
+          <img src="marca-san-bernardo.png" alt="Municipalidad de San Bernardo" width="3046" height="2238" />
         </div>
-
-        <div class="sidebar-divider"></div>
-
-        <nav class="sidebar-navigation">
-          <p class="nav-section-title">MENÚ PRINCIPAL</p>
-
-          <a href="#inicio" class="nav-link active" data-section="inicio">
-            <span class="nav-icon">⌂</span>
-            <span>Inicio</span>
-          </a>
-
-          <a
-            href="#disponibilidad"
-            class="nav-link"
-            data-section="disponibilidad"
-          >
-            <span class="nav-icon">◷</span>
-            <span>Mi disponibilidad</span>
-          </a>
-
-          <a href="#historial" class="nav-link" data-section="historial">
-            <span class="nav-icon">▤</span>
-            <span>Mi historial</span>
-          </a>
-
-          <a href="#perfil" class="nav-link" data-section="perfil">
-            <span class="nav-icon">♙</span>
-            <span>Mi perfil</span>
-          </a>
-        </nav>
-
-        <div class="sidebar-bottom">
-          <div class="sidebar-divider"></div>
-
-          <button type="button" class="logout-button" id="logoutButton">
-            <span class="nav-icon">⇥</span>
-            <span>Cerrar sesión</span>
+        <nav class="sidebar-navigation" aria-label="Menú del funcionario">
+          <button type="button" class="nav-link active" data-section="inicio" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="#icon-home"/></svg>Inicio
           </button>
-
-          <div class="sidebar-footer">
-            Sistema de Gestión de Disponibilidad
-            <span>Municipalidad de San Bernardo</span>
-          </div>
+          <button type="button" class="nav-link" data-section="disponibilidad">
+            <svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg>Mi disponibilidad
+          </button>
+          <button type="button" class="nav-link" data-section="historial">
+            <svg class="icon" aria-hidden="true"><use href="#icon-audit"/></svg>Mi historial
+          </button>
+          <button type="button" class="nav-link" data-section="perfil">
+            <svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg>Mi perfil
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <button type="button" class="logout-button" id="logoutButton">
+            <svg class="icon" aria-hidden="true"><use href="#icon-exit"/></svg>Cerrar sesión
+          </button>
         </div>
       </aside>
 
-      <!-- CONTENIDO PRINCIPAL -->
       <main class="main-content">
-        <!-- BARRA SUPERIOR -->
         <header class="topbar">
-          <div class="topbar-heading">
-            <h1 id="pageTitle">Inicio</h1>
-            <p>Panel del funcionario municipal</p>
+          <div class="topbar-context">
+            <button class="menu-toggle" type="button" id="menuToggle" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg>
+            </button>
+            <strong>SGD Municipal</strong>
+            <span id="pageTitle">Panel de Funcionario</span>
           </div>
-
           <div class="topbar-user">
-            <div class="user-avatar" id="userAvatar">F</div>
-
-            <div class="user-information">
-              <strong id="headerUserName">Funcionario municipal</strong>
-              <span>Funcionario</span>
-            </div>
+            <span class="profile-avatar"><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg></span>
+            <span>Funcionario municipal</span>
           </div>
         </header>
 
-        <!-- SECCIÓN INICIO -->
-        <section class="content-section active" id="inicio">
-          <div class="welcome-section">
-            <div>
-              <span class="welcome-label">PANEL PERSONAL</span>
-              <h2>Bienvenido al SGD</h2>
-              <p>Consulta y administra tu disponibilidad municipal.</p>
+        <section class="content-section" id="inicio" aria-labelledby="homeTitle">
+          <header class="home-hero">
+            <div class="home-photo" aria-hidden="true"></div>
+            <div class="home-hero-content">
+              <h1 id="homeTitle">Panel de funcionario</h1>
+              <p><strong data-official-name>Funcionario municipal</strong><br /><span data-official-direction>Sin dirección asignada</span></p>
+              <button type="button" class="home-primary" data-section="disponibilidad">
+                <svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg>
+                Actualizar mi disponibilidad
+                <svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg>
+              </button>
             </div>
-          </div>
+            <details class="photo-credit">
+              <summary>San Bernardo desde el cerro Chena</summary>
+              <small>Fotografía de <a href="https://commons.wikimedia.org/wiki/File:San_bernardo,_ciudad.JPG" target="_blank" rel="noopener">Enriquesnbk</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></small>
+            </details>
+          </header>
 
-          <div class="dashboard-cards">
-            <article class="summary-card">
-              <div class="card-heading">
-                <span>Mi disponibilidad actual</span>
-                <span class="card-icon">◷</span>
-              </div>
-              <h3 id="currentAvailability">Sin estado registrado</h3>
-              <p>Estado actual</p>
-            </article>
-
-            <article class="summary-card">
-              <div class="card-heading">
-                <span>Última actualización</span>
-                <span class="card-icon">◷</span>
-              </div>
-              <h3 id="lastUpdate">Sin registros</h3>
-              <p>Fecha de modificación</p>
-            </article>
-
-            <article class="summary-card">
-              <div class="card-heading">
-                <span>Movimientos registrados</span>
-                <span class="card-icon">▤</span>
-              </div>
-              <h3 id="totalMovements">0</h3>
-              <p>Actividad de mi cuenta</p>
-            </article>
-          </div>
-
-          <div class="content-card">
-            <div class="section-heading">
-              <div>
-                <h3>Actividad reciente</h3>
-                <p>Últimos movimientos de tu disponibilidad.</p>
-              </div>
-            </div>
-
-            <div id="recentActivity" class="activity-container">
-              <p class="empty-message">
-                Todavía no hay movimientos registrados.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <!-- SECCIÓN MI DISPONIBILIDAD -->
-        <section class="content-section" id="disponibilidad">
-          <div class="employee-heading">
-            <h2>Mi disponibilidad</h2>
-            <span>Datos de demostración</span>
-          </div>
-
-          <div class="employee-availability">
-            <aside
-              class="employee-card employee-profile"
-              aria-label="Mi estado actual"
-            >
-              <img
-                class="employee-cover"
-                src="../01-login/municipalidad-san-bernardo.webp"
-                alt="Fachada y mural de la Municipalidad de San Bernardo"
-              />
-
-              <div class="employee-profile-body">
-                <div
-                  class="employee-initials"
-                  id="availabilityInitials"
-                  aria-hidden="true"
-                ></div>
-                <h3 id="availabilityPersonName"></h3>
-                <p id="availabilityPersonUnit"></p>
-
-                <div id="availabilityDetails">
-                  <p>Estado actual</p>
-                  <strong
-                    id="availabilitySavedStatus"
-                    class="employee-saved-status"
-                  ></strong>
-                  <p id="availabilitySavedEnd" hidden></p>
-                  <p id="availabilitySavedUpdate"></p>
+          <div class="home-columns">
+            <article class="content-card">
+              <div class="card-heading"><h2>Mi estado actual</h2><span class="subtle">Datos de demostración</span></div>
+              <div class="active-home-state">
+                <div class="home-state-line"><span id="currentAvailability" class="sgd-state">Sin estado registrado</span><span id="lastUpdate" class="subtle"></span></div>
+                <div class="time-left" id="homeTiming" hidden>
+                  <span class="square"><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg></span>
+                  <div><strong id="homeCountdown"></strong><p id="homeEstimatedEnd"></p></div>
                 </div>
               </div>
-            </aside>
-
-            <form id="availabilityForm" class="employee-card employee-editor">
-              <fieldset class="employee-options">
-                <legend>Nuevo estado</legend>
-
-                <div class="employee-option-grid">
-                  <label class="employee-option">
-                    <input
-                      type="radio"
-                      name="availabilityStatus"
-                      value="Disponible"
-                      required
-                    />
-                    <span
-                      class="employee-option-icon available"
-                      aria-hidden="true"
-                      >✓</span
-                    >
-                    <span>Disponible</span>
-                  </label>
-
-                  <label class="employee-option">
-                    <input
-                      type="radio"
-                      name="availabilityStatus"
-                      value="En reunión"
-                    />
-                    <span
-                      class="employee-option-icon meeting"
-                      aria-hidden="true"
-                      >◷</span
-                    >
-                    <span>En reunión</span>
-                  </label>
-
-                  <label class="employee-option">
-                    <input
-                      type="radio"
-                      name="availabilityStatus"
-                      value="En terreno"
-                    />
-                    <span class="employee-option-icon field" aria-hidden="true"
-                      >◎</span
-                    >
-                    <span>En terreno</span>
-                  </label>
-
-                  <label class="employee-option">
-                    <input
-                      type="radio"
-                      name="availabilityStatus"
-                      value="Ocupado"
-                    />
-                    <span class="employee-option-icon busy" aria-hidden="true"
-                      >▣</span
-                    >
-                    <span>Ocupado</span>
-                  </label>
-
-                  <label class="employee-option">
-                    <input
-                      type="radio"
-                      name="availabilityStatus"
-                      value="Fuera de oficina"
-                    />
-                    <span class="employee-option-icon away" aria-hidden="true"
-                      >↗</span
-                    >
-                    <span>Fuera de oficina</span>
-                  </label>
-                </div>
-              </fieldset>
-
-              <div class="employee-editor-footer">
-                <div class="employee-time" id="estimatedEndGroup" hidden>
-                  <label for="availabilityEnd">Término estimado de hoy</label>
-                  <input type="time" id="availabilityEnd" />
-                </div>
-
-                <p id="employeeAvailabilityMessage" role="status"></p>
-                <button type="submit" class="employee-save">
-                  Guardar cambios
+            </article>
+            <section class="content-card" aria-labelledby="homeAccessTitle">
+              <div class="card-heading"><h2 id="homeAccessTitle">Accesos personales</h2></div>
+              <div class="home-shortcuts">
+                <button type="button" class="home-shortcut" data-section="historial">
+                  <span class="square"><svg class="icon" aria-hidden="true"><use href="#icon-audit"/></svg></span>
+                  <span class="shortcut-copy"><strong>Mi historial</strong><span>Revisa los cambios de tu disponibilidad.</span></span><svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg>
+                </button>
+                <button type="button" class="home-shortcut" data-section="perfil">
+                  <span class="square"><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg></span>
+                  <span class="shortcut-copy"><strong>Mi perfil</strong><span>Consulta tus datos municipales y de acceso.</span></span><svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg>
                 </button>
               </div>
+            </section>
+          </div>
+
+          <article class="content-card">
+            <div class="card-heading"><h2>Actividad reciente</h2><button type="button" class="text-button" data-section="historial">Ver historial completo <svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg></button></div>
+            <div class="table-container" tabindex="0" role="region" aria-label="Actividad reciente">
+              <table><thead><tr><th scope="col">Fecha y hora</th><th scope="col">Estado anterior</th><th scope="col">Estado nuevo</th><th scope="col">Origen</th></tr></thead><tbody id="recentActivity"></tbody></table>
+            </div>
+          </article>
+        </section>
+
+        <section class="content-section" id="disponibilidad" aria-labelledby="availabilityTitle" hidden>
+          <header class="page-heading">
+            <span class="square"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg></span>
+            <div><h1 id="availabilityTitle">Mi disponibilidad</h1><p>Datos de demostración</p></div>
+          </header>
+          <div class="availability-layout">
+            <form id="availabilityForm" class="content-card state-editor">
+              <div class="card-heading"><h2>Actualizar estado</h2></div>
+              <div class="editor-columns">
+                <fieldset class="state-options" id="employeeStatusOptions"><legend>Nuevo estado</legend></fieldset>
+                <div class="schedule" id="schedule" hidden>
+                  <fieldset id="estimateGroup">
+                    <legend>¿Tienes una hora estimada de término?</legend>
+                    <div class="estimate-toggle">
+                      <label><input type="radio" name="hasEstimate" value="yes" /> Sí</label>
+                      <label><input type="radio" name="hasEstimate" value="no" /> No</label>
+                    </div>
+                  </fieldset>
+                  <div id="estimatedEndGroup" hidden>
+                    <label class="input-label" for="availabilityEnd">Término estimado de hoy</label>
+                    <input type="time" id="availabilityEnd" />
+                  </div>
+                  <div id="employeeMessageGroup" hidden>
+                    <label class="input-label" for="availabilityMessage">Mensaje <span class="subtle">(opcional)</span></label>
+                    <textarea id="availabilityMessage" rows="3" maxlength="160" placeholder="Escribe un mensaje para Secretaría…" aria-describedby="messageAudience"></textarea>
+                    <p class="message-help"><span id="messageAudience">Visible para Secretaría al guardar</span><span aria-hidden="true" id="messageCount">0 / 160</span></p>
+                  </div>
+                </div>
+              </div>
+              <footer class="editor-footer">
+                <p id="employeeAvailabilityMessage" role="status"></p>
+                <button type="submit" class="primary-button"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>Guardar cambios</button>
+              </footer>
             </form>
-          </div>
-        </section>
 
-        <!-- SECCIÓN MI HISTORIAL -->
-        <section class="content-section" id="historial">
-          <div class="section-intro">
-            <h2>Mi historial</h2>
-            <p>
-              Consulta los cambios de disponibilidad realizados en tu cuenta.
-            </p>
-          </div>
-
-          <div class="content-card">
-            <div class="section-heading">
-              <div>
-                <h3>Registro de movimientos</h3>
-                <p>
-                  Se identificará si cada modificación fue realizada por ti o
-                  por un administrador.
-                </p>
-              </div>
-            </div>
-
-            <div id="historyContainer">
-              <p class="empty-message">
-                Todavía no hay movimientos registrados.
-              </p>
+            <div class="status-comparison">
+              <section class="content-card" aria-labelledby="registeredTitle">
+                <div class="card-heading"><h2 id="registeredTitle">Estado registrado</h2></div>
+                <div class="comparison-body">
+                  <span class="sgd-state" id="availabilitySavedStatus">Sin estado registrado</span>
+                  <dl>
+                    <div><dt>Término estimado</dt><dd id="availabilitySavedEnd">—</dd></div>
+                    <div><dt>Última actualización</dt><dd id="availabilitySavedUpdate">—</dd></div>
+                  </dl>
+                </div>
+              </section>
+              <section class="content-card pending" id="previewCard" aria-labelledby="draftTitle" hidden>
+                <div class="card-heading"><h2 id="draftTitle">Vista previa del cambio</h2><span class="pending-tag">Sin guardar</span></div>
+                <div class="comparison-body">
+                  <span class="sgd-state" id="previewStatus"></span>
+                  <dl><div><dt>Término estimado</dt><dd id="previewEnd">—</dd></div></dl>
+                </div>
+              </section>
             </div>
           </div>
         </section>
 
-        <!-- SECCIÓN MI PERFIL -->
-        <section class="content-section" id="perfil">
-          <div class="section-intro">
-            <h2>Mi perfil</h2>
-            <p>Información de identificación dentro del sistema municipal.</p>
+        <section class="content-section" id="historial" aria-labelledby="historyTitle" hidden>
+          <header class="page-heading">
+            <span class="square"><svg class="icon" aria-hidden="true"><use href="#icon-audit"/></svg></span>
+            <div><h1 id="historyTitle">Mi historial</h1><p>Datos de demostración</p></div>
+          </header>
+          <article class="content-card">
+            <div class="card-heading"><h2>Registro de movimientos</h2><span id="historyCount" class="subtle" role="status">0 movimientos</span></div>
+            <form class="filter-bar" id="historyFilters">
+              <label>Período
+                <select id="historyPeriod">
+                  <option value="">Todos los períodos</option>
+                  <option value="today">Hoy</option>
+                  <option value="7">Últimos 7 días</option>
+                  <option value="30">Últimos 30 días</option>
+                </select>
+              </label>
+              <label>Estado nuevo<select id="historyStatus"><option value="">Todos los estados</option></select></label>
+              <label>Origen
+                <select id="historyOrigin">
+                  <option value="">Todos los orígenes</option>
+                  <option value="own">Mi cuenta</option>
+                  <option value="admin">Administración</option>
+                </select>
+              </label>
+              <button type="reset" class="secondary-button">Limpiar filtros</button>
+            </form>
+            <div id="historyContainer" class="table-container" tabindex="0" role="region" aria-label="Registro de movimientos">
+              <table><thead><tr><th scope="col">Fecha y hora</th><th scope="col">Estado anterior</th><th scope="col">Estado nuevo</th><th scope="col">Término estimado</th><th scope="col">Origen del cambio</th></tr></thead><tbody id="historyRows"></tbody></table>
+            </div>
+          </article>
+        </section>
+
+        <section class="content-section" id="perfil" aria-labelledby="profileTitle" hidden>
+          <header class="page-heading">
+            <span class="square"><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg></span>
+            <div><h1 id="profileTitle">Mi perfil</h1><p>Datos de demostración</p></div>
+          </header>
+          <div class="profile-banner">
+            <span class="profile-icon"><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg></span>
+            <div><h2 data-official-name>Funcionario municipal</h2><p data-official-direction>Sin dirección asignada</p></div>
           </div>
-
-          <div class="content-card">
-            <div class="profile-header">
-              <div class="profile-avatar" id="profileAvatar">F</div>
-              <div>
-                <h3 id="profileName">Funcionario municipal</h3>
-                <p>Funcionario municipal</p>
-              </div>
-            </div>
-
-            <div class="profile-information">
-              <div class="profile-field">
-                <span>Cargo</span>
-                <strong id="profilePosition">Por asignar</strong>
-              </div>
-
-              <div class="profile-field">
-                <span>Dirección</span>
-                <strong id="profileDepartment">Por asignar</strong>
-              </div>
-
-              <div class="profile-field">
-                <span>Departamento</span>
-                <strong id="profileUnit">Por asignar</strong>
-              </div>
-
-              <div class="profile-field">
-                <span>Perfil de acceso</span>
-                <strong>Funcionario</strong>
-              </div>
-            </div>
+          <div class="profile-columns">
+            <article class="content-card">
+              <div class="card-heading"><h2>Identificación municipal</h2></div>
+              <dl class="profile-grid">
+                <div><dt>Cargo</dt><dd id="profilePosition">—</dd></div>
+                <div><dt>Dirección</dt><dd id="profileDirection">—</dd></div>
+                <div><dt>Departamento</dt><dd id="profileDepartment">—</dd></div>
+              </dl>
+            </article>
+            <article class="content-card">
+              <div class="card-heading"><h2>Datos de acceso</h2></div>
+              <dl class="profile-grid">
+                <div><dt>Nombre de usuario</dt><dd id="profileUsername">—</dd></div>
+                <div><dt>Perfil de acceso</dt><dd>Funcionario municipal</dd></div>
+              </dl>
+            </article>
           </div>
         </section>
       </main>
     </div>
-
-    <script src="script.js"></script>
   </body>
 </html>

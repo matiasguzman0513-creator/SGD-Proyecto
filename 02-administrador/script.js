@@ -1,26 +1,10 @@
-// ==================================================
-// SGD MUNICIPAL - PANEL ADMINISTRADOR
-// Municipalidad de San Bernardo
-// JavaScript de navegación y sesión de demostración
-// ==================================================
-
-// 1. OBTENER ELEMENTOS DEL HTML
-
 const sidebar = document.getElementById("sidebar");
-
 const menuToggle = document.getElementById("menuToggle");
-
 const logoutButton = document.getElementById("logoutButton");
-
 const adminName = document.getElementById("adminName");
-
 const topbarName = document.getElementById("topbarName");
-
 const navigationButtons = document.querySelectorAll("[data-view]");
-
 const contentViews = document.querySelectorAll(".content-view");
-
-// 2. CONFIGURACIÓN DE LA NAVEGACIÓN
 
 const availableViews = [
   "dashboard",
@@ -30,10 +14,7 @@ const availableViews = [
   "audit",
 ];
 
-// 3. CAMBIAR ENTRE LAS CINCO SECCIONES
-
 function activateView(viewName) {
-  // Comprobar que la sección solicitada exista.
   if (!availableViews.includes(viewName)) {
     console.warn("Sección no reconocida:", viewName);
     return;
@@ -41,79 +22,58 @@ function activateView(viewName) {
 
   const selectedView = document.getElementById(`view-${viewName}`);
 
-  // Comprobar que exista el contenedor de la sección.
   if (!selectedView) {
     console.error(`No se encontró la vista: view-${viewName}`);
     return;
   }
 
-  // Ocultar todas las secciones.
   contentViews.forEach(function (view) {
     view.classList.remove("active");
   });
 
-  // Mostrar la sección seleccionada.
   selectedView.classList.add("active");
 
-  // Actualizar el elemento seleccionado del sidebar.
   document.querySelectorAll(".nav-link[data-view]").forEach(function (button) {
     const isActive = button.dataset.view === viewName;
-
     button.classList.toggle("active", isActive);
+
+    if (isActive) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
   });
 
-  // En dispositivos pequeños, cerrar el menú.
   if (window.innerWidth <= 768) {
     sidebar?.classList.remove("open");
-
     menuToggle?.setAttribute("aria-expanded", "false");
   }
 
-  // Volver al comienzo del contenido.
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth",
-  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
-
-// 4. ASIGNAR EVENTOS A LOS BOTONES DE NAVEGACIÓN
 
 navigationButtons.forEach(function (button) {
   button.addEventListener("click", function () {
     const selectedView = button.dataset.view;
-
     activateView(selectedView);
   });
 });
-
-// 5. FUNCIONAMIENTO DEL MENÚ EN PANTALLAS PEQUEÑAS
 
 if (menuToggle && sidebar) {
   menuToggle.setAttribute("aria-expanded", "false");
 
   menuToggle.addEventListener("click", function () {
     const isOpen = sidebar.classList.toggle("open");
-
     menuToggle.setAttribute("aria-expanded", String(isOpen));
   });
 }
 
-// 6. CERRAR EL MENÚ AL PRESIONAR ESCAPE
-
 document.addEventListener("keydown", function (event) {
   if (event.key === "Escape" && sidebar) {
     sidebar.classList.remove("open");
-
     menuToggle?.setAttribute("aria-expanded", "false");
   }
 });
 
-// 7. CERRAR EL MENÚ AL HACER CLIC FUERA DE ÉL
-
 document.addEventListener("click", function (event) {
-  if (!sidebar || !menuToggle) {
-    return;
-  }
+  if (!sidebar || !menuToggle) return;
 
   const clickedOutsideSidebar =
     !sidebar.contains(event.target) && !menuToggle.contains(event.target);
@@ -124,19 +84,15 @@ document.addEventListener("click", function (event) {
     clickedOutsideSidebar
   ) {
     sidebar.classList.remove("open");
-
     menuToggle.setAttribute("aria-expanded", "false");
   }
 });
-
-// 8. RECUPERAR LA IDENTIDAD DE LA SESIÓN DE DEMOSTRACIÓN
 
 function loadAdministratorSession() {
   let demoSession = null;
 
   try {
     const savedSession = sessionStorage.getItem("sgd_demo_session");
-
     if (savedSession) {
       demoSession = JSON.parse(savedSession);
     }
@@ -144,24 +100,14 @@ function loadAdministratorSession() {
     console.error("No se pudo recuperar la sesión de demostración:", error);
   }
 
-  // Si todavía no se ha integrado el login,
-  // mostrar una identidad de demostración.
   const currentName = demoSession?.username?.trim() || "Administrador";
 
-  // Mostrar el nombre en la interfaz.
-  if (adminName) {
-    adminName.textContent = currentName;
-  }
+  if (adminName) adminName.textContent = currentName;
+  if (topbarName) topbarName.textContent = currentName;
 
-  if (topbarName) {
-    topbarName.textContent = currentName;
-  }
-
-  // Actualizar las iniciales de los avatares.
   const avatars = document.querySelectorAll(
     ".sidebar-profile .profile-avatar, .topbar-user .profile-avatar",
   );
-
   const initial = currentName.charAt(0).toUpperCase();
 
   avatars.forEach(function (avatar) {
@@ -169,726 +115,806 @@ function loadAdministratorSession() {
   });
 }
 
-// 9. CERRAR SESIÓN
-
 if (logoutButton) {
   logoutButton.addEventListener("click", function () {
     const confirmLogout = window.confirm(
       "¿Estás seguro de que deseas cerrar sesión?",
     );
 
-    if (!confirmLogout) {
-      return;
-    }
+    if (!confirmLogout) return;
 
-    // Eliminar la sesión de demostración.
     sessionStorage.removeItem("sgd_demo_session");
-
-    // Volver a la pantalla de inicio de sesión.
     window.location.href = "/01-login/index.html";
   });
 }
 
-// 10. INICIAR EL PANEL ADMINISTRADOR
-
 function initializeAdministrator() {
   loadAdministratorSession();
-
-  // Mostrar Inicio al entrar al panel.
   activateView("dashboard");
-
   console.log("SGD Municipal: panel administrador iniciado correctamente.");
 }
 
-// Ejecutar la inicialización.
 initializeAdministrator();
 
-// ==================================================
-// 13. CONSTRUIR NODOS DEL ORGANIGRAMA
-// ==================================================
+const byId = (id) => document.getElementById(id);
 
-function createOrganizationNode(node, searchActive = false) {
-  const hasChildren = Array.isArray(node.children) && node.children.length > 0;
+const normalize = (text) =>
+  String(text ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
 
-  const element = document.createElement(hasChildren ? "details" : "div");
+const stateValues = [
+  "Disponible",
+  "En reunión",
+  "En terreno",
+  "Ocupado",
+  "Fuera de oficina",
+  "Sin estado registrado",
+];
 
-  element.className = hasChildren ? "org-tree-node" : "org-tree-leaf";
+const timedStatuses = new Set(stateValues.slice(1, 5));
+const availabilityStorageKey = "sgdMunicipalAvailability";
+const historyStorageKey = "sgdMunicipalAvailabilityHistory";
+const demoOfficialsKey = "sgdAdminDemoOfficials";
+const orgData =
+  typeof municipalOrganization === "undefined" ? [] : municipalOrganization;
 
-  // ENCABEZADO DEL NODO
+const readLocal = (key, fallback = {}) => {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+};
 
-  const heading = document.createElement(hasChildren ? "summary" : "div");
+function create(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
 
-  heading.className = "org-node-heading";
+function options(select, values, placeholder) {
+  const value = select.value;
+  const list = values.map((item) =>
+    Array.isArray(item) ? new Option(item[1], item[0]) : new Option(item, item),
+  );
 
-  if (hasChildren) {
-    const arrow = document.createElement("span");
+  select.replaceChildren(
+    ...(placeholder ? [new Option(placeholder, "")] : []),
+    ...list,
+  );
 
-    arrow.className = "org-node-arrow";
+  if (list.some((item) => item.value === value)) select.value = value;
+}
 
-    arrow.textContent = "›";
+const unique = (items) =>
+  [...new Set(items.filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
 
-    heading.appendChild(arrow);
+const officialKey = (person) =>
+  [person.name, person.direction, person.department].join("|");
+
+const affiliation = (person) => person.displayDirection || person.direction;
+const officialName = (person) => person.displayName || person.name;
+
+const idleRecord = {
+  availability: "Sin estado registrado",
+  estimatedEnd: "—",
+  updatedAt: "—",
+  expiresAt: "",
+  message: "",
+};
+
+function flattenOrganization(nodes, parent = null) {
+  return nodes.flatMap((node) => [
+    { node, parent },
+    ...flattenOrganization(node.children || [], node),
+  ]);
+}
+
+const orgEntries = flattenOrganization(orgData);
+const directionEntries = orgEntries.filter(
+  ({ node }) => node.type === "Dirección",
+);
+
+const centralSlots = [
+  ["Alcalde", "Alcalde"],
+  ["Administración Municipal", "Administración Municipal"],
+  ["Alcaldía", "Responsable de Alcaldía"],
+  ["Secretaría Municipal", "Secretaría Municipal"],
+  ["Control de Gestión Municipal", "Jefatura de Control de Gestión Municipal"],
+  ["Gabinete", "Jefatura de Gabinete"],
+];
+
+const pendingSlots = new Set([
+  "Alcaldía",
+  "Control de Gestión Municipal",
+  "Gabinete",
+  "SECPLA",
+  "Dirección de Inspección Municipal",
+  "Dirección de Informática",
+]);
+
+const prioritySlots = [
+  ...centralSlots,
+  ...directionEntries.map(({ node }) => [node.name, node.name]),
+];
+
+function officialsFromOrganization() {
+  return prioritySlots.flatMap(([nodeName, position]) => {
+    const { node } =
+      orgEntries.find((entry) => entry.node.name === nodeName) || {};
+
+    if (!node) return [];
+
+    const isDirection = node.type === "Dirección";
+    const name = node.responsables?.[0]?.name || "Responsable por identificar";
+
+    return [
+      {
+        name,
+        position,
+        direction: isDirection ? node.name : "Sin dirección asignada",
+        displayDirection: nodeName,
+        department: node.name,
+        editable:
+          Boolean(node.responsables?.length) && !pendingSlots.has(nodeName),
+      },
+    ];
+  });
+}
+
+const priorityOfficials =
+  typeof getSgdV3Officials === "function"
+    ? getSgdV3Officials()
+    : officialsFromOrganization();
+
+const municipalOfficials = [...priorityOfficials];
+
+function refreshOfficialRecords() {
+  const added = readLocal(demoOfficialsKey, []);
+
+  municipalOfficials.splice(
+    0,
+    municipalOfficials.length,
+    ...priorityOfficials,
+    ...(Array.isArray(added) ? added : []),
+  );
+
+  const records = readLocal(availabilityStorageKey);
+
+  municipalOfficials.forEach((person) => {
+    const saved = records[officialKey(person)];
+    Object.assign(person, idleRecord, saved || {}, { editable: true });
+  });
+}
+
+function saveAvailability(person, previous) {
+  const records = readLocal(availabilityStorageKey);
+  const key = officialKey(person);
+
+  records[key] = Object.fromEntries(
+    Object.keys(idleRecord).map((field) => [field, person[field]]),
+  );
+  localStorage.setItem(availabilityStorageKey, JSON.stringify(records));
+
+  const history = readLocal(historyStorageKey);
+  const entries = Array.isArray(history[key]) ? history[key] : [];
+
+  history[key] = [
+    {
+      previousStatus: previous.availability,
+      newStatus: person.availability,
+      estimatedEnd: person.estimatedEnd,
+      message: person.message,
+      changedBy: byId("topbarName").textContent || "Administrador",
+      origin: "Administración",
+      date: new Date().toISOString(),
+    },
+    ...entries,
+  ];
+
+  localStorage.setItem(historyStorageKey, JSON.stringify(history));
+}
+
+const searchBox = byId("availabilitySearch");
+const directionFilter = byId("availabilityDepartmentFilter");
+const statusFilter = byId("availabilityFilter");
+const editor = byId("availabilityEditor");
+const editorForm = byId("availabilityEditorForm");
+const editorState = byId("availabilityEditorStatus");
+const estimateField = byId("availabilityEditorEstimate");
+const estimateRadios = Array.from(estimateField.querySelectorAll("input"));
+const timeInput = byId("availabilityEditorTime");
+const messageInput = byId("availabilityEditorMessage");
+const indefiniteNote = byId("availabilityIndefiniteNote");
+
+let editingOfficial = null;
+
+function updateEditor() {
+  const timed = timedStatuses.has(editorState.value);
+  const hasEstimate = timed && editorForm.elements.hasEstimate.value === "yes";
+
+  estimateField.hidden = !timed;
+  estimateField.disabled = !timed;
+  estimateRadios[0].required = timed;
+  byId("availabilityEditorTimeField").hidden = !hasEstimate;
+  byId("availabilityEditorMessageField").hidden = !hasEstimate;
+  timeInput.required = hasEstimate;
+  timeInput.disabled = !hasEstimate;
+  timeInput.setCustomValidity("");
+  messageInput.disabled = !hasEstimate;
+  indefiniteNote.hidden = !(
+    timed && editorForm.elements.hasEstimate.value === "no"
+  );
+}
+
+function openAvailabilityEditor(person) {
+  editingOfficial = officialKey(person);
+  editorForm.reset();
+
+  byId("availabilityEditorPerson").textContent = officialName(person);
+  byId("availabilityEditorCurrent").textContent = person.availability;
+
+  editorState.value =
+    stateValues.includes(person.availability) &&
+    person.availability !== stateValues.at(-1)
+      ? person.availability
+      : "";
+
+  if (timedStatuses.has(editorState.value)) {
+    const validTime = /^\d{2}:\d{2}$/.test(person.estimatedEnd);
+    editorForm.elements.hasEstimate.value = validTime ? "yes" : "no";
+    if (validTime) timeInput.value = person.estimatedEnd;
+    messageInput.value = person.message || "";
   }
 
-  const name = document.createElement("span");
+  updateEditor();
+  editor.showModal();
+  editorState.focus();
+}
 
-  name.className = "org-node-name";
+editorState.addEventListener("change", () => {
+  estimateRadios.forEach((radio) => {
+    radio.checked = false;
+  });
+  timeInput.value = "";
+  messageInput.value = "";
+  updateEditor();
+});
 
-  name.textContent = node.name;
+estimateRadios.forEach((radio) =>
+  radio.addEventListener("change", updateEditor),
+);
 
-  heading.appendChild(name);
+timeInput.addEventListener("input", () => timeInput.setCustomValidity(""));
 
-  const type = document.createElement("span");
+byId("availabilityEditorCancel").addEventListener("click", () =>
+  editor.close(),
+);
 
-  type.className = "org-node-type";
+editor.addEventListener("close", () => {
+  editingOfficial = null;
+});
 
-  type.textContent = node.type || "Unidad municipal";
+editorForm.addEventListener("submit", (event) => {
+  event.preventDefault();
 
-  heading.appendChild(type);
+  const person = municipalOfficials.find(
+    (official) => officialKey(official) === editingOfficial,
+  );
 
-  element.appendChild(heading);
+  if (!person?.editable) return;
 
-  // RESPONSABLES IDENTIFICADOS
+  const availability = editorState.value;
+  const timed = timedStatuses.has(availability);
+  const hasEstimate = timed && editorForm.elements.hasEstimate.value === "yes";
+  const estimatedEnd = hasEstimate
+    ? timeInput.value
+    : timed
+      ? "Indefinido"
+      : "—";
 
-  if (Array.isArray(node.responsables) && node.responsables.length > 0) {
-    const responsibleContainer = document.createElement("div");
+  const message = hasEstimate ? messageInput.value.trim() : "";
+  const previous = { ...person };
 
-    responsibleContainer.className = "org-node-responsibles";
-
-    node.responsables.forEach(function (person) {
-      const personRow = document.createElement("div");
-
-      personRow.className = "org-responsible";
-
-      const personName = document.createElement("span");
-
-      personName.className = "org-responsible-name";
-
-      personName.textContent = person.name;
-
-      personRow.appendChild(personName);
-
-      const validation = document.createElement("span");
-
-      validation.className = "org-validation-badge";
-
-      if (person.validation === "Histórico (H)") {
-        validation.classList.add("historical");
-      } else if (person.validation === "Coincidente (C)") {
-        validation.classList.add("coincident");
-      } else {
-        validation.classList.add("pending");
-      }
-
-      validation.textContent = person.validation;
-
-      personRow.appendChild(validation);
-
-      responsibleContainer.appendChild(personRow);
-    });
-
-    element.appendChild(responsibleContainer);
+  if (
+    availability === person.availability &&
+    estimatedEnd === person.estimatedEnd &&
+    message === person.message
+  ) {
+    editor.close();
+    return;
   }
 
-  // HIJOS DEL NODO
+  const now = new Date();
+  let expiresAt = "";
 
-  if (hasChildren) {
-    if (searchActive) {
-      element.open = true;
-    } else {
-      element.open = node.type === "Grupo visual";
+  if (hasEstimate) {
+    const [hours, minutes] = estimatedEnd.split(":").map(Number);
+    const end = new Date(now);
+    end.setHours(hours, minutes, 0, 0);
+
+    if (!(end > now)) {
+      timeInput.setCustomValidity(
+        "Indica una hora de hoy posterior a la actual.",
+      );
+      timeInput.reportValidity();
+      return;
     }
 
-    const childrenContainer = document.createElement("div");
+    expiresAt = end.toISOString();
+  }
 
-    childrenContainer.className = "org-node-children";
+  Object.assign(person, {
+    availability,
+    estimatedEnd,
+    expiresAt,
+    message,
+    updatedAt: now.toLocaleString("es-CL", {
+      dateStyle: "short",
+      timeStyle: "short",
+    }),
+  });
 
-    node.children.forEach(function (child) {
-      childrenContainer.appendChild(
-        createOrganizationNode(child, searchActive),
-      );
-    });
+  saveAvailability(person, previous);
+  editor.close();
+  updateAvailabilityView();
+  searchBox.focus();
+});
 
-    element.appendChild(childrenContainer);
+function badge(state, person) {
+  const element = create(person ? "button" : "span", state, "sgd-state");
+  element.dataset.status = state;
+
+  if (person) {
+    element.type = "button";
+    element.title = "Editar disponibilidad";
+    element.setAttribute(
+      "aria-label",
+      state + ". Editar disponibilidad de " + officialName(person),
+    );
+    element.addEventListener("click", () => openAvailabilityEditor(person));
   }
 
   return element;
 }
 
-// ==================================================
-// 14. MOSTRAR EL ORGANIGRAMA
-// ==================================================
+function renderTable(id, rows, size, emptyMessage) {
+  const body = byId(id);
+  body.replaceChildren();
 
-function renderOrganizationTree(nodes = municipalOrganization) {
-  const container = document.getElementById("orgChartTree");
-
-  if (!container) {
+  if (!rows.length) {
+    const cell = body.insertRow().insertCell();
+    cell.colSpan = size;
+    cell.className = "empty-state";
+    cell.textContent = emptyMessage;
     return;
   }
 
-  container.innerHTML = "";
+  rows.forEach((values) => {
+    const row = body.insertRow();
 
-  nodes.forEach(function (node) {
-    container.appendChild(createOrganizationNode(node));
-  });
-}
+    values.forEach((value, index) => {
+      const cell = index === 0 ? create("th") : row.insertCell();
 
-// Mostrar estructura al cargar el administrador.
+      if (index === 0) {
+        cell.scope = "row";
+        row.prepend(cell);
+      }
 
-renderOrganizationTree();
-
-// ==================================================
-// 15. BÚSQUEDA EN EL ORGANIGRAMA
-// ==================================================
-
-function normalizeOrganizationText(value) {
-  return String(value || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
-}
-
-function filterOrganizationTree(nodes, query) {
-  return nodes.reduce(function (results, node) {
-    const ownText = normalizeOrganizationText(
-      [
-        node.name,
-        node.type,
-        ...(node.responsables || []).map((person) => person.name),
-      ].join(" "),
-    );
-
-    const children = filterOrganizationTree(node.children || [], query);
-
-    const matchesOwnText = ownText.includes(query);
-
-    if (matchesOwnText || children.length > 0) {
-      results.push({
-        ...node,
-        children: children,
-      });
-    }
-
-    return results;
-  }, []);
-}
-
-const organizationSearchInput = document.getElementById("organizationSearch");
-
-if (organizationSearchInput) {
-  organizationSearchInput.addEventListener("input", function () {
-    const query = normalizeOrganizationText(organizationSearchInput.value);
-
-    if (!query) {
-      renderOrganizationTree();
-
-      return;
-    }
-
-    const filteredOrganization = filterOrganizationTree(
-      municipalOrganization,
-      query,
-    );
-
-    if (filteredOrganization.length === 0) {
-      const container = document.getElementById("orgChartTree");
-
-      container.innerHTML = "";
-
-      const message = document.createElement("p");
-
-      message.className = "empty-state";
-
-      message.textContent = "No se encontraron unidades o responsables.";
-
-      container.appendChild(message);
-
-      return;
-    }
-
-    renderFilteredOrganizationTree(filteredOrganization);
-  });
-}
-
-function renderFilteredOrganizationTree(nodes) {
-  const container = document.getElementById("orgChartTree");
-
-  if (!container) {
-    return;
-  }
-
-  container.innerHTML = "";
-
-  nodes.forEach(function (node) {
-    container.appendChild(createOrganizationNode(node, true));
-  });
-}
-
-// ==================================================
-// 16. DIRECTORIO DE FUNCIONARIOS DESDE EL ORGANIGRAMA
-// ==================================================
-
-function getMunicipalOfficials(nodes, currentDirection = "", currentUnit = "") {
-  let officials = [];
-
-  nodes.forEach(function (node) {
-    const direction = node.type === "Dirección" ? node.name : currentDirection;
-
-    const unit = ["Departamento", "Subdirección", "Unidad"].includes(node.type)
-      ? node.name
-      : currentUnit;
-
-    // Incorporar responsables de la unidad actual.
-    if (Array.isArray(node.responsables)) {
-      node.responsables.forEach(function (person) {
-        officials.push({
-          name: person.name,
-          position: node.type,
-          direction: direction || "Sin dirección asignada",
-          department: unit || node.name,
-          validation: person.validation || "Por validar",
-          availability: "Sin estado registrado",
-          estimatedEnd: "—",
-          updatedAt: "—",
-        });
-      });
-    }
-
-    // Recorrer las unidades dependientes.
-    if (Array.isArray(node.children)) {
-      officials = officials.concat(
-        getMunicipalOfficials(node.children, direction, unit),
-      );
-    }
-  });
-
-  return officials;
-}
-
-// Obtener responsables desde el organigrama.
-const municipalOfficials = getMunicipalOfficials(municipalOrganization);
-// ==================================================
-// GUARDAR DISPONIBILIDAD EN EL NAVEGADOR
-// ==================================================
-
-const availabilityStorageKey = "sgdMunicipalAvailability";
-
-function loadSavedAvailability() {
-  let savedData = {};
-
-  try {
-    savedData = JSON.parse(
-      localStorage.getItem(availabilityStorageKey) || "{}",
-    );
-  } catch (error) {
-    console.error("No se pudieron recuperar los estados guardados.", error);
-  }
-
-  municipalOfficials.forEach((person) => {
-    const key = `${person.name}|${person.direction}|${person.department}`;
-
-    if (savedData[key]) {
-      person.availability = savedData[key].availability;
-      person.estimatedEnd = savedData[key].estimatedEnd || "—";
-      person.updatedAt = savedData[key].updatedAt || "—";
-    }
-  });
-}
-
-function saveAvailability(
-  person,
-  previousAvailability = null,
-  previousEstimatedEnd = null,
-) {
-  let savedData = {};
-
-  try {
-    savedData = JSON.parse(
-      localStorage.getItem(availabilityStorageKey) || "{}",
-    );
-  } catch (error) {
-    savedData = {};
-  }
-
-  const key = `${person.name}|${person.direction}|${person.department}`;
-
-  // Guardar disponibilidad actual.
-  savedData[key] = {
-    availability: person.availability,
-    estimatedEnd: person.estimatedEnd,
-    updatedAt: person.updatedAt,
-  };
-
-  localStorage.setItem(availabilityStorageKey, JSON.stringify(savedData));
-
-  // Registrar el cambio en el historial compartido.
-  const statusChanged =
-    previousAvailability !== null &&
-    previousAvailability !== person.availability;
-
-  const endChanged =
-    previousEstimatedEnd !== null &&
-    previousEstimatedEnd !== person.estimatedEnd;
-
-  if (statusChanged || endChanged) {
-    let historyData = {};
-
-    try {
-      historyData = JSON.parse(
-        localStorage.getItem("sgdMunicipalAvailabilityHistory") || "{}",
-      );
-    } catch (error) {
-      historyData = {};
-    }
-
-    if (!Array.isArray(historyData[key])) {
-      historyData[key] = [];
-    }
-
-    historyData[key].unshift({
-      previousStatus: previousAvailability,
-      newStatus: person.availability,
-      estimatedEnd: person.estimatedEnd,
-      changedBy: "Administrador",
-      date: new Date().toISOString(),
+      if (value instanceof Node) cell.append(value);
+      else cell.textContent = value || "—";
     });
-
-    localStorage.setItem(
-      "sgdMunicipalAvailabilityHistory",
-      JSON.stringify(historyData),
-    );
-  }
+  });
 }
 
-loadSavedAvailability();
-
-// ==================================================
-// CARGAR OPCIONES DE LOS FILTROS DE DISPONIBILIDAD
-// ==================================================
-function loadAvailabilityFilters() {
-  const directionFilter = document.getElementById(
-    "availabilityDepartmentFilter",
+function endCell(person) {
+  const field = create(
+    "div",
+    timedStatuses.has(person.availability)
+      ? person.estimatedEnd === "—"
+        ? "Indefinido"
+        : person.estimatedEnd
+      : "—",
   );
 
-  if (!directionFilter) return;
+  if (person.expiresAt && timedStatuses.has(person.availability)) {
+    const timer = create("small", undefined, "availability-timer");
+    timer.dataset.sgdExpires = person.expiresAt;
+    field.append(timer);
+  }
 
-  const directions = [
-    ...new Set(
-      municipalOfficials.map((person) => person.direction).filter(Boolean),
-    ),
-  ].sort((a, b) => a.localeCompare(b, "es"));
-
-  directionFilter.replaceChildren(new Option("Todas las direcciones", ""));
-
-  directions.forEach((direction) => {
-    directionFilter.add(new Option(direction, direction));
-  });
+  return field;
 }
 
-loadAvailabilityFilters();
-// ==================================================
-// DESPLEGABLES CON LISTA Y DESPLAZAMIENTO
-// ==================================================
+function refreshAdminTimers() {
+  const now = Date.now();
 
-function createScrollableSelect(selectId) {
-  const select = document.getElementById(selectId);
-
-  if (!select) return;
-
-  const container = document.createElement("div");
-  container.className = "custom-select";
-
-  const trigger = document.createElement("button");
-  trigger.type = "button";
-  trigger.className = "custom-select-trigger";
-
-  const label = document.createElement("span");
-  const arrow = document.createElement("span");
-  arrow.className = "custom-select-arrow";
-  arrow.textContent = "";
-
-  trigger.append(label, arrow);
-
-  const optionsBox = document.createElement("div");
-  optionsBox.className = "custom-select-options";
-
-  function updateOptions() {
-    optionsBox.innerHTML = "";
-
-    Array.from(select.options).forEach((option) => {
-      const item = document.createElement("button");
-      item.type = "button";
-      item.className = "custom-select-option";
-      item.textContent = option.textContent;
-
-      if (option.value === select.value) {
-        item.classList.add("selected");
-        label.textContent = option.textContent;
-      }
-
-      item.addEventListener("click", () => {
-        select.value = option.value;
-        label.textContent = option.textContent;
-
-        select.dispatchEvent(new Event("change", { bubbles: true }));
-
-        container.classList.remove("open");
-        updateOptions();
-      });
-
-      optionsBox.appendChild(item);
-    });
-  }
-
-  trigger.addEventListener("click", () => {
-    document.querySelectorAll(".custom-select.open").forEach((openSelect) => {
-      if (openSelect !== container) {
-        openSelect.classList.remove("open");
-      }
-    });
-
-    container.classList.toggle("open");
-  });
-
-  document.addEventListener("click", (event) => {
-    if (!container.contains(event.target)) {
-      container.classList.remove("open");
-    }
-  });
-
-  container.append(trigger, optionsBox);
-  select.parentNode.insertBefore(container, select);
-  select.style.display = "none";
-
-  updateOptions();
-}
-
-createScrollableSelect("availabilityDepartmentFilter");
-
-// ==================================================
-// 17. MOSTRAR FUNCIONARIOS EN DISPONIBILIDAD
-// ==================================================
-
-const availabilityEditor = document.getElementById("availabilityEditor");
-const availabilityEditorForm = document.getElementById(
-  "availabilityEditorForm",
-);
-const editorPerson = document.getElementById("availabilityEditorPerson");
-const editorCurrent = document.getElementById("availabilityEditorCurrent");
-const editorStatus = document.getElementById("availabilityEditorStatus");
-const editorTimeField = document.getElementById("availabilityEditorTimeField");
-const editorTime = document.getElementById("availabilityEditorTime");
-
-let personBeingEdited = null;
-
-function updateAvailabilityEditorTime() {
-  const isMeeting = editorStatus.value === "En reunión";
-
-  editorTimeField.hidden = !isMeeting;
-  editorTime.disabled = !isMeeting;
-  editorTime.required = isMeeting;
-  editorTime.setCustomValidity("");
-}
-
-function openAvailabilityEditor(person) {
-  personBeingEdited = person;
-
-  editorPerson.textContent = person.name;
-  editorCurrent.textContent = person.availability || "Sin estado registrado";
-  editorStatus.value = person.availability || "";
-
-  // El estado inicial no es una opción editable.
-  if (editorStatus.selectedIndex === -1) {
-    editorStatus.value = "";
-  }
-
-  editorTime.value =
-    person.availability === "En reunión" ? person.estimatedEnd || "" : "";
-
-  updateAvailabilityEditorTime();
-  availabilityEditor.showModal();
-  editorStatus.focus();
-}
-
-editorStatus.addEventListener("change", updateAvailabilityEditorTime);
-editorTime.addEventListener("input", () => editorTime.setCustomValidity(""));
-
-document
-  .getElementById("availabilityEditorCancel")
-  .addEventListener("click", () => {
-    availabilityEditor.close();
-  });
-
-availabilityEditor.addEventListener("close", () => {
-  personBeingEdited = null;
-  availabilityEditorForm.reset();
-  updateAvailabilityEditorTime();
-});
-
-availabilityEditorForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  if (!personBeingEdited) return;
-
-  const person = personBeingEdited;
-  const newStatus = editorStatus.value;
-  const newEnd = newStatus === "En reunión" ? editorTime.value : "—";
-  const now = new Date();
-
-  if (newStatus === "En reunión") {
-    const [hours, minutes] = newEnd.split(":").map(Number);
-    const end = new Date(now);
-    end.setHours(hours, minutes, 0, 0);
-
-    if (!(end > now)) {
-      editorTime.setCustomValidity("Indica una hora posterior a la actual.");
-      editorTime.reportValidity();
-      return;
-    }
-  }
-
-  const previousAvailability = person.availability;
-  const previousEstimatedEnd = person.estimatedEnd;
-
-  if (newStatus !== previousAvailability || newEnd !== previousEstimatedEnd) {
-    person.availability = newStatus;
-    person.estimatedEnd = newEnd;
-    person.updatedAt = now.toLocaleString("es-CL", {
-      dateStyle: "short",
-      timeStyle: "short",
-    });
-
-    saveAvailability(person, previousAvailability, previousEstimatedEnd);
-    updateAvailabilityCards();
-  }
-
-  availabilityEditor.close();
-  applyAvailabilityFilters();
-});
-
-function renderAvailabilityTable(officials = municipalOfficials) {
-  const tableBody = document.getElementById("availabilityTableBody");
-  if (!tableBody) return;
-
-  tableBody.replaceChildren();
-
-  if (officials.length === 0) {
-    const cell = tableBody.insertRow().insertCell();
-    cell.colSpan = 8;
-    cell.textContent = "No se encontraron funcionarios.";
-    return;
-  }
-
-  officials.forEach((person) => {
-    const row = tableBody.insertRow();
-    const availability = person.availability || "Sin estado registrado";
-
-    [
-      person.name,
-      person.position,
-      person.direction,
-      person.department,
-      availability,
-      availability === "En reunión" ? person.estimatedEnd || "—" : "—",
-      person.updatedAt || "—",
-    ].forEach((value) => {
-      row.insertCell().textContent = value || "—";
-    });
-
-    const actionCell = row.insertCell();
-    const editButton = document.createElement("button");
-    editButton.type = "button";
-    editButton.className = "availability-edit-button";
-    editButton.textContent = "Editar";
-    editButton.setAttribute(
-      "aria-label",
-      `Editar disponibilidad de ${person.name}`,
+  document.querySelectorAll("[data-sgd-expires]").forEach((label) => {
+    const seconds = Math.max(
+      0,
+      Math.ceil((Date.parse(label.dataset.sgdExpires) - now) / 1000),
     );
-    editButton.addEventListener("click", () => openAvailabilityEditor(person));
-    actionCell.appendChild(editButton);
 
-    if (person.validation) {
-      const validation = document.createElement("small");
-      validation.className = "availability-validation";
-      validation.textContent = person.validation;
-      actionCell.appendChild(validation);
-    }
+    if (!Number.isFinite(seconds)) return;
+
+    const duration = [
+      Math.floor(seconds / 3600),
+      Math.floor(seconds / 60) % 60,
+      seconds % 60,
+    ]
+      .map((part) => String(part).padStart(2, "0"))
+      .join(":");
+
+    label.textContent = seconds ? duration : "Término alcanzado";
   });
-}
-
-renderAvailabilityTable();
-// ==================================================
-// FILTROS DEL DIRECTORIO DE FUNCIONARIOS
-// ==================================================
-
-function updateAvailabilityCards() {
-  const total = municipalOfficials.length;
-
-  const available = municipalOfficials.filter(
-    (person) => person.availability === "Disponible",
-  ).length;
-
-  const meeting = municipalOfficials.filter(
-    (person) => person.availability === "En reunión",
-  ).length;
-
-  const field = municipalOfficials.filter(
-    (person) => person.availability === "En terreno",
-  ).length;
-
-  // Tarjetas de Gestión de disponibilidad
-  document.getElementById("directoryTotal").textContent = total;
-  document.getElementById("directoryAvailable").textContent = available;
-  document.getElementById("directoryMeeting").textContent = meeting;
-  document.getElementById("directoryField").textContent = field;
-
-  // Tarjetas de Inicio
-  document.getElementById("totalEmployees").textContent = total;
-  document.getElementById("availableCount").textContent = available;
-  document.getElementById("meetingCount").textContent = meeting;
-  document.getElementById("fieldCount").textContent = field;
 }
 
 function applyAvailabilityFilters() {
-  const search = document
-    .getElementById("availabilitySearch")
-    .value.toLowerCase()
-    .trim();
+  const query = normalize(searchBox.value);
 
-  const direction = document.getElementById(
-    "availabilityDepartmentFilter",
-  ).value;
+  const records = municipalOfficials.filter(
+    (person) =>
+      normalize(
+        [
+          officialName(person),
+          person.position,
+          affiliation(person),
+          person.department,
+        ].join(" "),
+      ).includes(query) &&
+      (!directionFilter.value ||
+        affiliation(person) === directionFilter.value) &&
+      (!statusFilter.value || person.availability === statusFilter.value),
+  );
 
-  const status = document.getElementById("availabilityFilter").value;
+  const showMessages = records.some((person) => person.message?.trim());
+  byId("availabilityMessageHeading").hidden = !showMessages;
 
-  const filteredOfficials = municipalOfficials.filter((person) => {
-    const matchesSearch =
-      `${person.name} ${person.position} ${person.direction} ${person.department}`
-        .toLowerCase()
-        .includes(search);
+  const rows = records.map((person) => [
+    officialName(person),
+    person.position,
+    affiliation(person),
+    person.editable
+      ? badge(person.availability, person)
+      : badge(
+          person.availability === stateValues.at(-1)
+            ? "Sin ficha habilitada"
+            : person.availability,
+        ),
+    ...(showMessages
+      ? [create("span", person.message?.trim() || "—", "availability-message")]
+      : []),
+    endCell(person),
+    person.updatedAt,
+  ]);
 
-    const matchesDirection = !direction || person.direction === direction;
+  renderTable(
+    "availabilityTableBody",
+    rows,
+    showMessages ? 7 : 6,
+    "No se encontraron funcionarios.",
+  );
 
-    const matchesStatus = !status || person.availability === status;
-
-    return matchesSearch && matchesDirection && matchesStatus;
-  });
-
-  renderAvailabilityTable(filteredOfficials);
+  refreshAdminTimers();
 }
 
-// Activar los eventos de los filtros.
+function updateAvailabilityView() {
+  byId("totalEmployees").textContent = municipalOfficials.length;
 
-document
-  .getElementById("availabilitySearch")
-  .addEventListener("input", applyAvailabilityFilters);
+  const ids = [
+    "availableCount",
+    "meetingCount",
+    "fieldCount",
+    "busyCount",
+    "awayCount",
+    "unknownCount",
+  ];
 
-document
-  .getElementById("availabilityDepartmentFilter")
-  .addEventListener("change", applyAvailabilityFilters);
+  ids.forEach((id, i) => {
+    const total = municipalOfficials.filter(
+      (person) =>
+        (stateValues.includes(person.availability)
+          ? person.availability
+          : stateValues.at(-1)) === stateValues[i],
+    ).length;
 
-document
-  .getElementById("availabilityFilter")
-  .addEventListener("change", applyAvailabilityFilters);
+    byId(id).textContent = total;
+  });
 
-updateAvailabilityCards();
+  options(
+    directionFilter,
+    unique(municipalOfficials.map(affiliation)),
+    "Todas las direcciones",
+  );
+
+  applyAvailabilityFilters();
+  refreshTreeAvailability();
+  document.dispatchEvent(new Event("sgd:availability"));
+}
+
+function initializeAvailability() {
+  refreshOfficialRecords();
+  updateAvailabilityView();
+
+  [searchBox, directionFilter, statusFilter].forEach((element) =>
+    element.addEventListener(
+      element === searchBox ? "input" : "change",
+      applyAvailabilityFilters,
+    ),
+  );
+
+  window.setInterval(refreshAdminTimers, 1000);
+
+  window.addEventListener("storage", (event) => {
+    if (
+      ![
+        availabilityStorageKey,
+        historyStorageKey,
+        demoOfficialsKey,
+        null,
+      ].includes(event.key)
+    ) {
+      return;
+    }
+
+    refreshOfficialRecords();
+    updateAvailabilityView();
+  });
+}
+
+function refreshTreeAvailability() {
+  const officialsByKey = new Map(
+    municipalOfficials.map((person) => [officialKey(person), person]),
+  );
+
+  byId("orgChartTree")
+    .querySelectorAll("[data-org-official]")
+    .forEach((label) => {
+      const state =
+        officialsByKey.get(label.dataset.orgOfficial)?.availability ||
+        "Sin estado registrado";
+
+      if (label.dataset.status === state) return;
+
+      label.dataset.status = state;
+      label.textContent = state;
+    });
+}
+
+function renderPriorityTree() {
+  const direction = byId("organizationDirection");
+  const department = byId("organizationDepartment");
+  const chosenNode = directionEntries.find(
+    ({ node }) => node.name === direction.value,
+  )?.node;
+
+  const departments = flattenOrganization(chosenNode?.children || []).map(
+    ({ node }) => node.name,
+  );
+
+  byId("organizationDepartmentField").hidden = !departments.length;
+  options(department, unique(departments), "Todos los departamentos");
+
+  const query = normalize(byId("organizationSearch").value);
+
+  const matches = (person) =>
+    normalize(
+      [officialName(person), person.position, affiliation(person)].join(" "),
+    ).includes(query);
+
+  const aliases = new Map(
+    centralSlots.map(([nodeName, title]) => [title, nodeName]),
+  );
+
+  const matchCentral = (label) =>
+    priorityOfficials.find((person) =>
+      [person.position, person.department, person.direction].some(
+        (value) =>
+          normalize(value) === normalize(label) ||
+          normalize(value) === normalize(aliases.get(label) || label),
+      ),
+    );
+
+  const displayNode = (
+    person,
+    label,
+    className,
+    children = [],
+    startOpen = false,
+  ) => {
+    const box = create("details", undefined, className + " org-toggle");
+    box.open = startOpen;
+
+    const summary = create("summary");
+    summary.append(create("span", label, "org-summary-title"));
+    box.append(summary);
+
+    const content = create("div", undefined, "org-toggle-content");
+
+    if (person) {
+      const status = badge(person.availability || "Sin estado registrado");
+      status.classList.add("org-status");
+      status.dataset.orgOfficial = officialKey(person);
+      content.append(create("p", officialName(person)), status);
+    }
+
+    content.append(...children);
+
+    if (!content.childElementCount) {
+      content.append(create("p", "Responsable por identificar"));
+    }
+
+    box.append(content);
+    return box;
+  };
+
+  const displayUnit = (node, startOpen = false) =>
+    displayNode(
+      null,
+      node.name,
+      "org-child",
+      [
+        create("p", node.type || "Unidad municipal"),
+        ...(node.children || []).map((child) => displayUnit(child, startOpen)),
+      ],
+      startOpen,
+    );
+
+  const canvas = byId("orgChartTree");
+  canvas.replaceChildren();
+
+  if (!priorityOfficials.length) {
+    canvas.textContent =
+      "No se pudieron cargar los puestos municipales desde los datos del proyecto.";
+    return;
+  }
+
+  const mayor = matchCentral("Alcalde");
+
+  if (!direction.value && (!query || (mayor && matches(mayor)))) {
+    canvas.append(
+      displayNode(mayor, "Alcalde", "org-root", [], Boolean(query)),
+    );
+  }
+
+  const branches = create("div", undefined, "org-branches");
+  const groups = [
+    ["Administración Municipal", "Jefatura de Control de Gestión Municipal"],
+    ["Responsable de Alcaldía", "Jefatura de Gabinete"],
+    ["Secretaría Municipal"],
+  ];
+
+  if (!direction.value) {
+    groups.forEach((group) => {
+      const entries = group.map((role) => ({
+        role,
+        person: matchCentral(role),
+      }));
+
+      if (
+        query &&
+        !entries.some(
+          ({ role, person }) =>
+            normalize(role).includes(query) || (person && matches(person)),
+        )
+      ) {
+        return;
+      }
+
+      const [parent, ...children] = entries;
+      const branch = create("div", undefined, "org-branch");
+
+      branch.append(
+        displayNode(
+          parent.person,
+          parent.role,
+          "org-branch-title",
+          children.map(({ role, person }) =>
+            displayNode(person, role, "org-child", [], Boolean(query)),
+          ),
+          Boolean(query),
+        ),
+      );
+
+      branches.append(branch);
+    });
+  }
+
+  const directions = directionEntries
+    .filter(({ node }) => !direction.value || node.name === direction.value)
+    .map(({ node }) => {
+      const children = node.children || [];
+      const selected = flattenOrganization(children).find(
+        ({ node: unit }) => unit.name === department.value,
+      );
+
+      return {
+        node,
+        person: matchCentral(node.name),
+        units: selected ? [selected.node] : children,
+      };
+    })
+    .filter(
+      ({ node, person, units }) =>
+        !query ||
+        normalize(node.name).includes(query) ||
+        (person && matches(person)) ||
+        flattenOrganization(units).some(({ node: unit }) =>
+          normalize(unit.name).includes(query),
+        ),
+    );
+
+  if (directions.length && !query && !direction.value) {
+    const link = create(
+      "a",
+      "Direcciones de primer nivel",
+      "org-branch-title org-direction-link",
+    );
+    link.href = "#priorityDirections";
+
+    const branch = create("div", undefined, "org-branch");
+    branch.append(link);
+    branches.append(branch);
+  }
+
+  if (branches.childElementCount) canvas.append(branches);
+
+  if (directions.length) {
+    const section = create("section", undefined, "org-directions");
+    section.id = "priorityDirections";
+
+    section.append(
+      create("h3", direction.value || "Direcciones de primer nivel"),
+    );
+
+    if (department.value) {
+      section.append(create("p", "Departamento: " + department.value));
+    }
+
+    const cards = create("div", undefined, "org-direction-grid");
+    const startOpen = Boolean(query || direction.value);
+
+    directions.forEach(({ node, person, units }) =>
+      cards.append(
+        displayNode(
+          person,
+          node.name,
+          "org-direction",
+          units.map((unit) =>
+            displayUnit(unit, Boolean(query || department.value)),
+          ),
+          startOpen,
+        ),
+      ),
+    );
+
+    section.append(cards);
+    canvas.append(section);
+  }
+
+  if (!canvas.childElementCount) {
+    canvas.textContent = "No se encontraron unidades o responsables.";
+  }
+}
+
+options(
+  byId("organizationDirection"),
+  unique(directionEntries.map(({ node }) => node.name)),
+  "Todas las entidades",
+);
+
+byId("organizationSearch").addEventListener("input", renderPriorityTree);
+
+byId("organizationDirection").addEventListener("change", () => {
+  byId("organizationDepartment").value = "";
+  renderPriorityTree();
+});
+
+byId("organizationDepartment").addEventListener("change", renderPriorityTree);
+
+renderPriorityTree();
+initializeAvailability();

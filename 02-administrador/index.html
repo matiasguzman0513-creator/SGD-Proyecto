@@ -3,87 +3,129 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <title>SGD | Administración Municipal</title>
-
     <link rel="stylesheet" href="styles.css" />
     <script src="../municipal-data.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="management.js" defer></script>
   </head>
 
   <body>
     <div class="admin-layout">
-      <!-- =================================
-             1. BARRA LATERAL DE NAVEGACIÓN
-        ================================== -->
-
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-brand">
-          <div class="brand-logo">
-            <span>SB</span>
-          </div>
-
-          <div class="brand-text">
-            <h2>SGD Municipal</h2>
-            <p>San Bernardo</p>
-          </div>
-        </div>
-
-        <div class="sidebar-profile">
-          <div class="profile-avatar">A</div>
-
-          <div class="profile-information">
-            <h3 id="adminName">Administrador</h3>
-            <p>Administrador / Gestor</p>
-          </div>
+          <img
+            src="marca-san-bernardo.png"
+            alt="Municipalidad de San Bernardo"
+            width="3046"
+            height="2238"
+          />
         </div>
 
         <nav class="sidebar-navigation">
-          <p class="nav-section-title">MENÚ PRINCIPAL</p>
-
           <button class="nav-link active" type="button" data-view="dashboard">
-            <span class="nav-icon">⌂</span>
+            <span class="nav-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 10 12 3l9 7v10H15v-6H9v6H3z" />
+              </svg>
+            </span>
             <span>Inicio</span>
           </button>
-
           <button class="nav-link" type="button" data-view="availability">
-            <span class="nav-icon">◷</span>
-            <span>Gestión de disponibilidad</span>
+            <span class="nav-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 6h16v15H4z M8 3v5m8-5v5M4 10h16m-12 5h4m-4 3h8" />
+              </svg>
+            </span>
+            <span>Disponibilidad</span>
           </button>
-
           <button class="nav-link" type="button" data-view="organization">
-            <span class="nav-icon">▤</span>
+            <span class="nav-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M9 3h6v5H9zM2 16h6v5H2zm14 0h6v5h-6zM12 8v4m-7 4v-4h14v4"
+                />
+              </svg>
+            </span>
             <span>Organigrama</span>
           </button>
-
           <button class="nav-link" type="button" data-view="users">
-            <span class="nav-icon">♧</span>
+            <span class="nav-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m2-15a3 3 0 0 1 0 6m2 2a5 5 0 0 1 3 5v2"
+                />
+              </svg>
+            </span>
             <span>Usuarios</span>
           </button>
-
           <button class="nav-link" type="button" data-view="audit">
-            <span class="nav-icon">▧</span>
+            <span class="nav-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h4" />
+              </svg>
+            </span>
             <span>Auditoría</span>
           </button>
         </nav>
 
         <div class="sidebar-bottom">
           <button class="logout-button" id="logoutButton" type="button">
-            <span class="nav-icon">↪</span>
+            <span class="nav-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m-1-8h12m-5-5 5 5-5 5"
+                />
+              </svg>
+            </span>
             Cerrar sesión
           </button>
-
-          <div class="sidebar-version">SGD Municipal · Versión 2.0</div>
         </div>
       </aside>
 
-      <!-- =================================
-             2. CONTENIDO PRINCIPAL
-        ================================== -->
-
       <main class="main-content">
-        <!-- BARRA SUPERIOR -->
-
         <header class="topbar">
           <div class="topbar-left">
             <button
@@ -91,20 +133,21 @@
               id="menuToggle"
               type="button"
               aria-label="Abrir menú"
+              aria-expanded="false"
+              aria-controls="sidebar"
             >
               ☰
             </button>
-
             <div>
-              <h1>Panel de administración</h1>
-              <p>Gestión del sistema municipal SGD</p>
+              <div class="topbar-context">
+                <strong>SGD Municipal</strong>
+                <h1>Panel de administración</h1>
+              </div>
             </div>
           </div>
-
           <div class="topbar-right">
             <div class="topbar-user">
               <div class="profile-avatar">A</div>
-
               <div>
                 <strong id="topbarName">Administrador</strong>
                 <span>Administrador / Gestor</span>
@@ -113,78 +156,53 @@
           </div>
         </header>
 
-        <!-- =================================
-                 3. VISTA: INICIO
-            ================================== -->
-
         <section class="content-view active" id="view-dashboard">
-          <div class="page-heading">
+          <header class="dashboard-hero">
             <div>
-              <span class="breadcrumb">General / Inicio</span>
               <h2>Resumen general</h2>
-              <p>Estado general de disponibilidad municipal.</p>
+              <p>Disponibilidad municipal · Datos de demostración</p>
             </div>
-          </div>
+          </header>
 
-          <!-- TARJETAS DE ESTADÍSTICAS -->
-
-          <div class="statistics-grid">
-            <article class="stat-card">
-              <div class="stat-information">
-                <p>Total de funcionarios</p>
-                <h3 id="totalEmployees">0</h3>
-                <span>Registros de demostración</span>
+          <section
+            class="content-card state-summary"
+            aria-labelledby="state-summary-title"
+          >
+            <div class="card-heading">
+              <h3 id="state-summary-title">Estados de disponibilidad</h3>
+              <p><strong id="totalEmployees">0</strong> funcionarios</p>
+            </div>
+            <div class="state-grid">
+              <div class="state-card" data-status="Disponible">
+                <span>Disponible</span><strong id="availableCount">0</strong>
               </div>
-
-              <div class="stat-icon blue">♙</div>
-            </article>
-
-            <article class="stat-card">
-              <div class="stat-information">
-                <p>Disponibles</p>
-                <h3 id="availableCount">0</h3>
-                <span>Disponibilidad declarada</span>
+              <div class="state-card" data-status="En reunión">
+                <span>En reunión</span><strong id="meetingCount">0</strong>
               </div>
-
-              <div class="stat-icon green">✓</div>
-            </article>
-
-            <article class="stat-card">
-              <div class="stat-information">
-                <p>En reunión</p>
-                <h3 id="meetingCount">0</h3>
-                <span>Requieren hora estimada</span>
+              <div class="state-card" data-status="En terreno">
+                <span>En terreno</span><strong id="fieldCount">0</strong>
               </div>
-
-              <div class="stat-icon yellow">◷</div>
-            </article>
-
-            <article class="stat-card">
-              <div class="stat-information">
-                <p>En terreno</p>
-                <h3 id="fieldCount">0</h3>
-                <span>Actividad externa declarada</span>
+              <div class="state-card" data-status="Ocupado">
+                <span>Ocupado</span><strong id="busyCount">0</strong>
               </div>
-
-              <div class="stat-icon purple">⌖</div>
-            </article>
-          </div>
-
-          <!-- RESUMEN DE ACTIVIDAD -->
+              <div class="state-card" data-status="Fuera de oficina">
+                <span>Fuera de oficina</span><strong id="awayCount">0</strong>
+              </div>
+              <div class="state-card" data-status="Sin estado registrado">
+                <span>Sin estado registrado</span
+                ><strong id="unknownCount">0</strong>
+              </div>
+            </div>
+          </section>
 
           <div class="dashboard-grid">
             <article class="content-card">
               <div class="card-heading">
-                <div>
-                  <h3>Últimos cambios</h3>
-                  <p>Actualizaciones recientes de disponibilidad.</p>
-                </div>
-
+                <div><h3>Últimos cambios</h3></div>
                 <button class="text-button" type="button" data-view="audit">
                   Ver auditoría
                 </button>
               </div>
-
               <div class="table-container">
                 <table>
                   <thead>
@@ -195,7 +213,6 @@
                       <th>Actualización</th>
                     </tr>
                   </thead>
-
                   <tbody id="recentChangesBody">
                     <tr>
                       <td colspan="4">No hay registros de demostración.</td>
@@ -207,114 +224,39 @@
 
             <article class="content-card quick-access">
               <div class="card-heading">
-                <div>
-                  <h3>Accesos rápidos</h3>
-                  <p>Accede a las principales funciones del sistema.</p>
-                </div>
+                <div><h3>Accesos rápidos</h3></div>
               </div>
-
               <button type="button" class="quick-link" data-view="availability">
-                Gestión de disponibilidad
-                <span>→</span>
+                Gestión de disponibilidad <span>→</span>
               </button>
-
               <button type="button" class="quick-link" data-view="organization">
-                Consultar organigrama
-                <span>→</span>
+                Consultar organigrama <span>→</span>
               </button>
-
               <button type="button" class="quick-link" data-view="users">
-                Administrar usuarios
-                <span>→</span>
+                Administrar usuarios <span>→</span>
               </button>
-
               <button type="button" class="quick-link" data-view="audit">
-                Consultar auditoría
-                <span>→</span>
+                Consultar auditoría <span>→</span>
               </button>
             </article>
           </div>
         </section>
 
-        <!-- =================================
-     4. VISTA: GESTIÓN DE DISPONIBILIDAD
-================================== -->
-
         <section class="content-view" id="view-availability">
-          <header class="availability-hero">
-            <div class="availability-hero__content">
+          <header class="page-heading">
+            <div>
               <h2>Gestión de disponibilidad</h2>
               <p>Datos de demostración</p>
-
-              <button
-                class="primary-button"
-                id="addEmployeeButton"
-                type="button"
-              >
-                + Nuevo funcionario
-              </button>
             </div>
-
-            <img
-              class="availability-hero__photo"
-              src="../01-login/municipalidad-san-bernardo.webp"
-              alt=""
-            />
+            <button class="primary-button" id="addEmployeeButton" type="button">
+              + Nuevo funcionario
+            </button>
           </header>
-
-          <!-- RESUMEN DEL DIRECTORIO -->
-
-          <div class="statistics-grid">
-            <article class="stat-card">
-              <div class="stat-information">
-                <p>Total de funcionarios</p>
-                <h3 id="directoryTotal">0</h3>
-                <span>Funcionarios registrados</span>
-              </div>
-              <div class="stat-icon blue">♙</div>
-            </article>
-
-            <article class="stat-card">
-              <div class="stat-information">
-                <p>Disponibles</p>
-                <h3 id="directoryAvailable">0</h3>
-                <span>Estado declarado</span>
-              </div>
-              <div class="stat-icon green">✓</div>
-            </article>
-
-            <article class="stat-card">
-              <div class="stat-information">
-                <p>En reunión</p>
-                <h3 id="directoryMeeting">0</h3>
-                <span>Con término estimado</span>
-              </div>
-              <div class="stat-icon yellow">◷</div>
-            </article>
-
-            <article class="stat-card">
-              <div class="stat-information">
-                <p>En terreno</p>
-                <h3 id="directoryField">0</h3>
-                <span>Actividad externa</span>
-              </div>
-              <div class="stat-icon purple">⌖</div>
-            </article>
-          </div>
-
-          <!-- DIRECTORIO COMPLETO -->
 
           <article class="content-card">
             <div class="card-heading">
-              <div>
-                <h3>Directorio municipal</h3>
-
-                <p>Busca funcionarios y administra su disponibilidad.</p>
-              </div>
+              <div><h3>Directorio municipal</h3></div>
             </div>
-
-            <!-- FILTROS -->
-
             <div class="filter-bar availability-filters">
               <div class="availability-filter-field">
                 <label for="availabilitySearch"
@@ -326,19 +268,16 @@
                   placeholder="Buscar..."
                 />
               </div>
-
               <div class="availability-filter-field">
                 <label
                   id="availabilityDirectionLabel"
                   for="availabilityDepartmentFilter"
+                  >Dirección</label
                 >
-                  Dirección
-                </label>
                 <select id="availabilityDepartmentFilter">
                   <option value="">Todas las direcciones</option>
                 </select>
               </div>
-
               <div class="availability-filter-field">
                 <label for="availabilityFilter">Estado</label>
                 <select id="availabilityFilter">
@@ -348,34 +287,36 @@
                   <option value="En terreno">En terreno</option>
                   <option value="Ocupado">Ocupado</option>
                   <option value="Fuera de oficina">Fuera de oficina</option>
+                  <option value="Sin estado registrado">
+                    Sin estado registrado
+                  </option>
                 </select>
               </div>
             </div>
-            <!-- TABLA DE FUNCIONARIOS -->
-
             <div class="table-container">
               <table>
                 <thead>
                   <tr>
-                    <th>Funcionario</th>
-                    <th>Cargo</th>
-                    <th>Dirección</th>
-                    <th>Departamento</th>
-                    <th>Disponibilidad</th>
-                    <th>Término estimado</th>
-                    <th>Última actualización</th>
-                    <th>Acciones</th>
+                    <th scope="col">Funcionario</th>
+                    <th scope="col">Cargo</th>
+                    <th scope="col">Entidad / Dirección</th>
+                    <th scope="col">Disponibilidad</th>
+                    <th scope="col" id="availabilityMessageHeading" hidden>
+                      Mensaje
+                    </th>
+                    <th scope="col">Término estimado</th>
+                    <th scope="col">Última actualización</th>
                   </tr>
                 </thead>
-
                 <tbody id="availabilityTableBody">
                   <tr>
-                    <td colspan="8">No hay funcionarios registrados.</td>
+                    <td colspan="6">No hay funcionarios registrados.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </article>
+
           <dialog
             id="availabilityEditor"
             aria-labelledby="availabilityEditorTitle"
@@ -399,11 +340,50 @@
                 </select>
               </div>
 
+              <fieldset id="availabilityEditorEstimate" hidden>
+                <legend>¿Tienes una hora estimada de término?</legend>
+                <div class="estimate-options">
+                  <label
+                    ><input type="radio" name="hasEstimate" value="yes" />
+                    Sí</label
+                  >
+                  <label
+                    ><input type="radio" name="hasEstimate" value="no" />
+                    No</label
+                  >
+                </div>
+              </fieldset>
+
+              <p id="availabilityIndefiniteNote" class="editor-note" hidden>
+                El estado se guardará con término indefinido.
+              </p>
+
               <div class="editor-field" id="availabilityEditorTimeField" hidden>
                 <label for="availabilityEditorTime"
                   >Término estimado de hoy</label
                 >
                 <input id="availabilityEditorTime" type="time" />
+              </div>
+
+              <div
+                class="editor-field"
+                id="availabilityEditorMessageField"
+                hidden
+              >
+                <label for="availabilityEditorMessage"
+                  >Mensaje para Secretaría (opcional)</label
+                >
+                <textarea
+                  id="availabilityEditorMessage"
+                  aria-describedby="availabilityMessageHelp"
+                  rows="3"
+                  maxlength="160"
+                  placeholder="Ejemplo: Retomo la atención al terminar la reunión"
+                ></textarea>
+                <small id="availabilityMessageHelp">
+                  El mensaje se mostrará en la columna Mensaje de
+                  Disponibilidad.
+                </small>
               </div>
 
               <div class="editor-actions">
@@ -416,62 +396,55 @@
           </dialog>
         </section>
 
-        <!-- =================================
-     5. VISTA: ORGANIGRAMA MUNICIPAL
-================================== -->
-
         <section class="content-view" id="view-organization">
           <div class="page-heading">
             <div>
-              <span class="breadcrumb"> Gestión municipal / Organigrama </span>
-
               <h2>Organigrama municipal</h2>
-
               <p>
                 Estructura organizacional de la Municipalidad de San Bernardo.
               </p>
             </div>
           </div>
 
-          <!-- ESTRUCTURA JERÁRQUICA -->
-
-          <article class="content-card">
+          <details class="content-card org-section" open>
+            <summary>Árbol organizacional</summary>
             <div class="card-heading">
-              <div>
-                <h3>Estructura organizacional</h3>
-
-                <p>
-                  Visualización de las dependencias jerárquicas municipales.
-                </p>
-              </div>
-
-              <input
-                type="search"
-                id="organizationSearch"
-                placeholder="Buscar dirección o unidad..."
-              />
+              <div><p>19 puestos prioritarios</p></div>
             </div>
-
+            <div class="filter-bar organization-filters">
+              <label>
+                Buscar dirección o cargo
+                <input
+                  type="search"
+                  id="organizationSearch"
+                  placeholder="Dirección o cargo"
+                />
+              </label>
+              <label>
+                Entidad / Dirección
+                <select id="organizationDirection"></select>
+              </label>
+              <label id="organizationDepartmentField" hidden>
+                Departamento
+                <select id="organizationDepartment"></select>
+              </label>
+            </div>
             <div id="orgChartTree" class="organization-tree">
               <p class="empty-state">
                 La estructura municipal se cargará desde los datos de
                 demostración.
               </p>
             </div>
-          </article>
+          </details>
 
-          <!-- GESTIÓN DE DEPARTAMENTOS -->
-
-          <article class="content-card organization-management">
+          <details class="content-card organization-management org-section">
+            <summary>Departamentos y unidades</summary>
             <div class="card-heading">
               <div>
-                <h3>Departamentos y unidades</h3>
-
                 <p>
                   Administración de las dependencias y unidades municipales.
                 </p>
               </div>
-
               <button
                 class="primary-button"
                 id="addDepartmentButton"
@@ -480,7 +453,6 @@
                 + Nueva unidad
               </button>
             </div>
-
             <div class="filter-bar">
               <input
                 type="search"
@@ -488,7 +460,6 @@
                 placeholder="Buscar departamento o unidad..."
               />
             </div>
-
             <div class="table-container">
               <table>
                 <thead>
@@ -500,7 +471,6 @@
                     <th>Acciones</th>
                   </tr>
                 </thead>
-
                 <tbody id="departmentTableBody">
                   <tr>
                     <td colspan="5">No hay unidades registradas.</td>
@@ -508,18 +478,14 @@
                 </tbody>
               </table>
             </div>
-          </article>
+          </details>
 
-          <!-- GESTIÓN DE CARGOS -->
-
-          <article class="content-card organization-management">
+          <details class="content-card organization-management org-section">
+            <summary>Cargos municipales</summary>
             <div class="card-heading">
               <div>
-                <h3>Cargos municipales</h3>
-
                 <p>Administración de cargos y autoridades destacadas.</p>
               </div>
-
               <button
                 class="primary-button"
                 id="addPositionButton"
@@ -528,7 +494,6 @@
                 + Nuevo cargo
               </button>
             </div>
-
             <div class="table-container">
               <table>
                 <thead>
@@ -540,7 +505,6 @@
                     <th>Acciones</th>
                   </tr>
                 </thead>
-
                 <tbody id="positionsTableBody">
                   <tr>
                     <td colspan="5">No hay cargos registrados.</td>
@@ -548,26 +512,18 @@
                 </tbody>
               </table>
             </div>
-          </article>
+          </details>
         </section>
-
-        <!-- =================================
-     6. VISTA: USUARIOS
-================================== -->
 
         <section class="content-view" id="view-users">
           <div class="page-heading">
             <div>
-              <span class="breadcrumb"> Administración / Usuarios </span>
-
               <h2>Usuarios del sistema</h2>
-
               <p>
                 Administración y consulta de todas las cuentas registradas en
                 SGD.
               </p>
             </div>
-
             <button class="primary-button" id="addUserButton" type="button">
               + Nuevo usuario
             </button>
@@ -575,46 +531,26 @@
 
           <article class="content-card">
             <div class="card-heading">
-              <div>
-                <h3>Directorio de usuarios</h3>
-
-                <p>
-                  El administrador puede consultar todas las cuentas del
-                  sistema.
-                </p>
-              </div>
+              <div><h3>Directorio de usuarios</h3></div>
             </div>
-
-            <!-- FILTROS DE USUARIOS -->
-
             <div class="filter-bar">
               <input
                 type="search"
                 id="userSearch"
                 placeholder="Buscar por usuario o funcionario..."
               />
-
               <select id="userProfileFilter">
                 <option value="">Todos los perfiles</option>
-
                 <option value="admin">Administrador / Gestor</option>
-
                 <option value="consultas">Personal de consultas</option>
-
                 <option value="funcionario">Funcionario municipal</option>
               </select>
-
               <select id="userStatusFilter">
                 <option value="">Todos los estados</option>
-
                 <option value="Activo">Activo</option>
-
                 <option value="Inactivo">Inactivo</option>
               </select>
             </div>
-
-            <!-- TABLA COMPLETA DE USUARIOS -->
-
             <div class="table-container">
               <table>
                 <thead>
@@ -627,7 +563,6 @@
                     <th>Acciones</th>
                   </tr>
                 </thead>
-
                 <tbody id="usersTableBody">
                   <tr>
                     <td colspan="6">No hay usuarios registrados.</td>
@@ -637,19 +572,10 @@
             </div>
           </article>
 
-          <!-- MATRIZ DE PERMISOS -->
-
           <article class="content-card organization-management">
             <div class="card-heading">
-              <div>
-                <h3>Perfiles y permisos</h3>
-
-                <p>
-                  Permisos asignados a los tres perfiles definidos para SGD.
-                </p>
-              </div>
+              <div><h3>Perfiles y permisos</h3></div>
             </div>
-
             <div class="table-container">
               <table>
                 <thead>
@@ -660,7 +586,6 @@
                     <th>Funcionario</th>
                   </tr>
                 </thead>
-
                 <tbody>
                   <tr>
                     <td>Consultar directorio y estados</td>
@@ -668,42 +593,36 @@
                     <td>Permitido</td>
                     <td>No permitido</td>
                   </tr>
-
                   <tr>
                     <td>Actualizar estado propio</td>
                     <td>Si tiene ficha</td>
                     <td>No permitido</td>
                     <td>Permitido</td>
                   </tr>
-
                   <tr>
                     <td>Actualizar terceros</td>
                     <td>Permitido</td>
                     <td>No permitido</td>
                     <td>No permitido</td>
                   </tr>
-
                   <tr>
                     <td>Consultar historial propio</td>
                     <td>Permitido</td>
                     <td>No permitido</td>
                     <td>Permitido</td>
                   </tr>
-
                   <tr>
                     <td>Consultar auditoría general</td>
                     <td>Permitido</td>
                     <td>No permitido</td>
                     <td>No permitido</td>
                   </tr>
-
                   <tr>
                     <td>Gestionar cuentas y roles</td>
                     <td>Permitido</td>
                     <td>No permitido</td>
                     <td>No permitido</td>
                   </tr>
-
                   <tr>
                     <td>Gestionar unidades y cargos</td>
                     <td>Permitido</td>
@@ -715,13 +634,16 @@
             </div>
           </article>
 
-          <!-- FORMULARIO PARA CREAR USUARIOS -->
-          <dialog id="userModal" class="user-modal">
+          <dialog
+            id="userModal"
+            class="user-modal"
+            aria-labelledby="userModalTitle"
+          >
             <form id="userForm" class="user-modal-form">
               <div class="card-heading">
                 <div>
                   <h3 id="userModalTitle">Nuevo usuario</h3>
-                  <p>Registra una cuenta para acceder al SGD Municipal.</p>
+                  <p>Registro local de demostración.</p>
                 </div>
                 <button type="button" id="closeUserModal" class="text-button">
                   Cerrar
@@ -736,19 +658,35 @@
                 placeholder="Ejemplo: jperez"
               />
 
+              <div id="newUserPasswordField" class="demo-password-field">
+                <label for="newUserPassword"
+                  >Contraseña temporal de demostración</label
+                >
+                <input
+                  id="newUserPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="12"
+                  maxlength="128"
+                  aria-describedby="demoPasswordHelp"
+                />
+                <button
+                  id="toggleNewUserPassword"
+                  type="button"
+                  class="text-button"
+                >
+                  Mostrar contraseña
+                </button>
+                <p id="demoPasswordHelp">
+                  Usa una clave ficticia de al menos 12 caracteres. Puedes
+                  copiarla antes de guardar.
+                </p>
+              </div>
+
               <label for="newUserOfficial">Funcionario asociado</label>
               <select id="newUserOfficial" required>
                 <option value="">Seleccionar funcionario</option>
               </select>
-
-              <label for="newUserPassword">Contraseña de demostración</label>
-              <input
-                type="password"
-                id="newUserPassword"
-                required
-                minlength="4"
-                placeholder="Mínimo 4 caracteres"
-              />
 
               <label for="newUserProfile">Perfil</label>
               <select id="newUserProfile" required>
@@ -775,17 +713,10 @@
           </dialog>
         </section>
 
-        <!-- =================================
-     7. VISTA: AUDITORÍA
-================================== -->
-
         <section class="content-view" id="view-audit">
           <div class="page-heading">
             <div>
-              <span class="breadcrumb"> Administración / Auditoría </span>
-
               <h2>Auditoría del sistema</h2>
-
               <p>
                 Consulta del historial de modificaciones y de las consultas de
                 disponibilidad.
@@ -793,30 +724,24 @@
             </div>
           </div>
 
-          <!-- HISTORIAL DE MODIFICACIONES -->
-
           <article class="content-card">
             <div class="card-heading">
               <div>
                 <h3>Historial de modificaciones</h3>
-
                 <p>
                   Registro de cambios realizados en la disponibilidad de los
                   funcionarios.
                 </p>
               </div>
             </div>
-
             <div class="filter-bar">
               <input
                 type="search"
                 id="auditSearch"
                 placeholder="Buscar funcionario o responsable..."
               />
-
               <select id="auditStatusFilter">
                 <option value="">Todos los estados</option>
-
                 <option value="Disponible">Disponible</option>
                 <option value="En reunión">En reunión</option>
                 <option value="En terreno">En terreno</option>
@@ -824,7 +749,6 @@
                 <option value="Fuera de oficina">Fuera de oficina</option>
               </select>
             </div>
-
             <div class="table-container">
               <table>
                 <thead>
@@ -837,7 +761,6 @@
                     <th>Fecha y hora</th>
                   </tr>
                 </thead>
-
                 <tbody id="auditTableBody">
                   <tr>
                     <td colspan="6">No hay modificaciones registradas.</td>
@@ -847,42 +770,33 @@
             </div>
           </article>
 
-          <!-- HISTORIAL DE CONSULTAS -->
-
           <article class="content-card organization-management">
             <div class="card-heading">
               <div>
                 <h3>Historial de consultas de disponibilidad</h3>
-
                 <p>
                   Registro de las consultas realizadas por los usuarios sobre
                   funcionarios municipales.
                 </p>
               </div>
             </div>
-
             <div class="filter-bar">
               <input
                 type="search"
                 id="consultationSearch"
                 placeholder="Buscar usuario o funcionario consultado..."
               />
-
               <select id="consultationTypeFilter">
                 <option value="">Todos los tipos de consulta</option>
-
                 <option value="Disponibilidad individual">
                   Disponibilidad individual
                 </option>
-
                 <option value="Búsqueda en directorio">
                   Búsqueda en directorio
                 </option>
-
                 <option value="Consulta por unidad">Consulta por unidad</option>
               </select>
             </div>
-
             <div class="table-container">
               <table>
                 <thead>
@@ -896,7 +810,6 @@
                     <th>Fecha y hora</th>
                   </tr>
                 </thead>
-
                 <tbody id="consultationTableBody">
                   <tr>
                     <td colspan="7">No hay consultas registradas.</td>
@@ -907,6 +820,21 @@
           </article>
         </section>
       </main>
+
+      <dialog id="recordEditor" aria-labelledby="recordEditorTitle">
+        <form id="recordEditorForm">
+          <h2 id="recordEditorTitle"></h2>
+          <div class="record-fields" id="recordEditorFields"></div>
+          <div class="editor-actions">
+            <button type="button" id="cancelRecordEditor" class="text-button">
+              Cancelar
+            </button>
+            <button type="submit" class="primary-button">
+              Guardar cambios
+            </button>
+          </div>
+        </form>
+      </dialog>
     </div>
   </body>
 </html>
