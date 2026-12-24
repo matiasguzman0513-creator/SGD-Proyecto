@@ -9,6 +9,7 @@ const contentViews = document.querySelectorAll(".content-view");
 const availableViews = [
   "dashboard",
   "availability",
+  "agenda",
   "organization",
   "users",
   "audit",

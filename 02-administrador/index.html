@@ -5,9 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SGD | Administración Municipal</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="agenda.css" />
     <script src="../municipal-data.js" defer></script>
     <script src="script.js" defer></script>
     <script src="management.js" defer></script>
+    <script src="agenda.js" defer></script>
   </head>
 
   <body>
@@ -52,6 +54,15 @@
               </svg>
             </span>
             <span>Disponibilidad</span>
+          </button>
+          <button class="nav-link" type="button" data-view="agenda">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16v15H4zM8 3v5m8-5v5M4 10h16m-8 5h4" />
+              </svg>
+            </span>
+            <span>Agenda</span>
           </button>
           <button class="nav-link" type="button" data-view="organization">
             <span class="nav-icon" aria-hidden="true">
@@ -392,6 +403,137 @@
                 </button>
                 <button type="submit">Guardar cambios</button>
               </div>
+            </form>
+          </dialog>
+        </section>
+
+        <section class="content-view agenda-view" id="view-agenda" aria-labelledby="agenda-title">
+          <header class="agenda-heading">
+            <div>
+              <h2 id="agenda-title">Agenda</h2>
+              <p>Reuniones municipales</p>
+            </div>
+            <button type="button" class="agenda-primary" id="agenda-new">+ Agendar reunión</button>
+          </header>
+
+          <div class="agenda-modes" role="group" aria-label="Vista de la agenda">
+            <button type="button" data-agenda-mode="day" aria-pressed="true">Día</button>
+            <button type="button" data-agenda-mode="week" aria-pressed="false">Semana</button>
+            <button type="button" data-agenda-mode="month" aria-pressed="false">Mes</button>
+            <button type="button" data-agenda-mode="list" aria-pressed="false">Lista</button>
+          </div>
+
+          <div class="agenda-filters">
+            <div class="agenda-filter-search">
+              <label for="agenda-meeting-search">Buscar reunión</label>
+              <input type="search" id="agenda-meeting-search" placeholder="Tema, lugar o temario" />
+            </div>
+            <div class="agenda-filter-search">
+              <label for="agenda-person-search">Buscar por nombre</label>
+              <input type="search" id="agenda-person-search" placeholder="Nombre del funcionario" />
+            </div>
+            <div>
+              <label for="agenda-person-filter">Funcionario</label>
+              <select id="agenda-person-filter"></select>
+            </div>
+            <div>
+              <label for="agenda-unit-filter">Departamento / entidad</label>
+              <select id="agenda-unit-filter"></select>
+            </div>
+          </div>
+
+          <div class="agenda-calendar">
+            <div class="agenda-toolbar">
+              <h3 id="agenda-period" aria-live="polite"></h3>
+              <button type="button" id="agenda-today">Hoy</button>
+              <button type="button" id="agenda-prev" aria-label="Período anterior">‹</button>
+              <button type="button" id="agenda-next" aria-label="Período siguiente">›</button>
+            </div>
+            <div class="agenda-legend">
+              <span><i aria-hidden="true"></i> Interna</span>
+              <span class="agenda-field"><i aria-hidden="true"></i> En terreno</span>
+            </div>
+            <div id="agenda-content"></div>
+          </div>
+
+          <dialog id="agenda-dialog" class="agenda-dialog" aria-labelledby="agenda-editor-title">
+            <form id="agenda-form">
+              <header class="agenda-editor-heading">
+                <h2 id="agenda-editor-title"></h2>
+                <button type="button" data-agenda-cancel aria-label="Cerrar">×</button>
+              </header>
+              <div class="agenda-editor-body">
+                <section class="agenda-editor-fields" aria-labelledby="agenda-fields-title">
+                  <h3 id="agenda-fields-title">Datos de la reunión</h3>
+                  <label>Tema de la reunión
+                    <input name="title" required maxlength="140" placeholder="Ej. Coordinación semanal" />
+                  </label>
+                  <div class="agenda-pair">
+                    <label>Tipo de reunión
+                      <select name="type" required>
+                        <option value="internal">Interna</option>
+                        <option value="field">En terreno</option>
+                      </select>
+                    </label>
+                    <label>Fecha <input type="date" name="date" required /></label>
+                  </div>
+                  <div class="agenda-pair">
+                    <label>Hora de inicio <input type="time" name="start" required /></label>
+                    <label>Hora de término <input type="time" name="end" required /></label>
+                  </div>
+                  <label>Lugar <input name="place" required maxlength="180" placeholder="Sala o punto de encuentro" /></label>
+                  <label>Temario u observaciones
+                    <textarea name="notes" maxlength="2000" rows="3" placeholder="Añade los puntos a tratar"></textarea>
+                  </label>
+                </section>
+
+                <section class="agenda-editor-invites" aria-labelledby="agenda-invites-title">
+                  <h3 id="agenda-invites-title">Invitados</h3>
+                  <div class="agenda-invite-panels">
+                    <section class="agenda-invite-panel" aria-labelledby="agenda-people-title">
+                      <header class="agenda-invite-header">
+                        <span class="agenda-invite-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2m17 0v-2a4 4 0 0 0-3-4M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm3-4a4 4 0 0 1 0 8" /></svg>
+                        </span>
+                        <div>
+                          <h4 id="agenda-people-title">Funcionarios</h4>
+                          <p id="agenda-people-count" aria-live="polite"></p>
+                        </div>
+                      </header>
+                      <label class="agenda-sr-only" for="agenda-invite-search">Buscar funcionario</label>
+                      <input type="search" id="agenda-invite-search" placeholder="Buscar funcionario" />
+                      <div id="agenda-invite-people" class="agenda-choices" role="group" aria-labelledby="agenda-people-title" tabindex="0"></div>
+                    </section>
+
+                    <section class="agenda-invite-panel" aria-labelledby="agenda-units-title">
+                      <header class="agenda-invite-header">
+                        <span class="agenda-invite-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18M10 7h.01M14 7h.01M10 11h.01M14 11h.01M10 15h4v6" /></svg>
+                        </span>
+                        <div>
+                          <h4 id="agenda-units-title">Departamentos y entidades</h4>
+                          <p id="agenda-units-count" aria-live="polite"></p>
+                        </div>
+                      </header>
+                      <label class="agenda-sr-only" for="agenda-unit-search">Buscar departamento o entidad</label>
+                      <input type="search" id="agenda-unit-search" placeholder="Buscar departamento o entidad" />
+                      <div id="agenda-invite-units" class="agenda-choices" role="group" aria-labelledby="agenda-units-title" tabindex="0"></div>
+                    </section>
+                  </div>
+                  <p class="agenda-invite-rule">Al seleccionar un departamento, se agregan todos sus funcionarios asociados.</p>
+                </section>
+              </div>
+              <p id="agenda-error" class="agenda-error" role="alert" hidden></p>
+              <footer class="agenda-editor-footer">
+                <div>
+                  <p id="agenda-invite-total" aria-live="polite"></p>
+                  <p class="agenda-invite-note">El total cuenta una sola vez a cada persona.</p>
+                </div>
+                <div class="agenda-actions">
+                  <button type="button" data-agenda-cancel>Cancelar</button>
+                  <button type="submit" class="agenda-primary" id="agenda-save">Guardar agenda</button>
+                </div>
+              </footer>
             </form>
           </dialog>
         </section>
